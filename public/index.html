@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="obsidian" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devly Ocmani</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Georgia', 'Cambria', 'Times New Roman', 'serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Theme: Obsidian (Default Dark) */
+    :root, html[data-theme="obsidian"] {
+      --bg-main: #0f1115;
+      --bg-sidebar: #0b0d10;
+      --bg-elevated: rgba(24, 27, 34, 0.92);
+      --bg-card: rgba(255, 255, 255, 0.035);
+      --bg-card-hover: rgba(255, 255, 255, 0.065);
+      --bg-input: rgba(24, 27, 34, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f1f5f9;
+      --text-secondary: #a8b3c2;
+      --text-muted: #707d8f;
+      --user-bubble: #1d222c;
+      --code-bg: #080a0d;
+      --code-header: #12151c;
+      --accent: #14b8a6;
+      --accent-2: #38bdf8;
+      --accent-glow: rgba(20, 184, 166, 0.22);
+      --mesh-1: rgba(20, 184, 166, 0.13);
+      --mesh-2: rgba(56, 189, 248, 0.11);
+      --mesh-3: rgba(139, 92, 246, 0.09);
+    }
+
+    /* Theme: Warm Paper (Editorial Light) */
+    html[data-theme="paper"] {
+      --bg-main: #f7f4ee;
+      --bg-sidebar: #efeae0;
+      --bg-elevated: rgba(255, 253, 249, 0.96);
+      --bg-card: rgba(30, 25, 18, 0.035);
+      --bg-card-hover: rgba(30, 25, 18, 0.065);
+      --bg-input: #fffdf9;
+      --border-subtle: rgba(45, 38, 28, 0.11);
+      --border-strong: rgba(45, 38, 28, 0.2);
+      --text-primary: #1f1b16;
+      --text-secondary: #574f45;
+      --text-muted: #847a6d;
+      --user-bubble: #ebe5d8;
+      --code-bg: #1c1917;
+      --code-header: #292524;
+      --accent: #c2613a;
+      --accent-2: #d97706;
+      --accent-glow: rgba(194, 97, 58, 0.16);
+      --mesh-1: rgba(194, 97, 58, 0.09);
+      --mesh-2: rgba(217, 119, 6, 0.08);
+      --mesh-3: rgba(15, 118, 110, 0.06);
+    }
+
+    /* Theme: Aurora Midnight */
+    html[data-theme="aurora"] {
+      --bg-main: #0c0a18;
+      --bg-sidebar: #080612;
+      --bg-elevated: rgba(20, 16, 38, 0.92);
+      --bg-card: rgba(167, 139, 250, 0.055);
+      --bg-card-hover: rgba(167, 139, 250, 0.11);
+      --bg-input: rgba(20, 16, 38, 0.88);
+      --border-subtle: rgba(196, 181, 253, 0.11);
+      --border-strong: rgba(196, 181, 253, 0.22);
+      --text-primary: #f5f3ff;
+      --text-secondary: #bfb8d9;
+      --text-muted: #7f789d;
+      --user-bubble: #231c3d;
+      --code-bg: #070510;
+      --code-header: #130f26;
+      --accent: #a855f7;
+      --accent-2: #22d3ee;
+      --accent-glow: rgba(168, 85, 247, 0.25);
+      --mesh-1: rgba(168, 85, 247, 0.17);
+      --mesh-2: rgba(34, 211, 238, 0.12);
+      --mesh-3: rgba(236, 72, 153, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+
+    .surface-main { background: var(--bg-main); }
+    .surface-sidebar { background: var(--bg-sidebar); border-color: var(--border-subtle); }
+    .surface-elevated { background: var(--bg-elevated); border-color: var(--border-subtle); backdrop-filter: blur(18px); }
+    .surface-card { background: var(--bg-card); border-color: var(--border-subtle); }
+    .surface-card:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
+    .surface-input { background: var(--bg-input); border-color: var(--border-subtle); backdrop-filter: blur(18px); }
+    .border-subtle { border-color: var(--border-subtle); }
+    .text-main { color: var(--text-primary); }
+    .text-sub { color: var(--text-secondary); }
+    .text-muted-c { color: var(--text-muted); }
+    .accent-text { color: var(--accent); }
+    .accent-bg { background: var(--accent); }
+    .accent-gradient {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .accent-gradient-text {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Ambient Mesh Background */
+    .ambient-bg {
+      background:
+        radial-gradient(640px circle at 18% 12%, var(--mesh-1), transparent 58%),
+        radial-gradient(560px circle at 84% 20%, var(--mesh-2), transparent 55%),
+        radial-gradient(600px circle at 50% 92%, var(--mesh-3), transparent 60%),
+        var(--bg-main);
+    }
+
+    .composer-shell {
+      box-shadow: 0 10px 40px -16px rgba(0,0,0,0.45), 0 0 0 1px var(--border-subtle);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .composer-shell:focus-within {
+      box-shadow: 0 14px 44px -14px rgba(0,0,0,0.5), 0 0 0 1px var(--accent), 0 0 28px -8px var(--accent-glow);
+    }
+
+    /* Editorial Prose */
+    .prose-ai { font-size: 0.96rem; line-height: 1.72; color: var(--text-primary); }
+    .prose-ai p { margin: 0.58rem 0; }
+    .prose-ai p:first-child { margin-top: 0; }
+    .prose-ai p:last-child { margin-bottom: 0; }
+    .prose-ai h1, .prose-ai h2, .prose-ai h3 { font-weight: 700; margin: 1.15rem 0 0.45rem; line-height: 1.32; letter-spacing: -0.015em; }
+    .prose-ai h1 { font-size: 1.34rem; }
+    .prose-ai h2 { font-size: 1.16rem; }
+    .prose-ai h3 { font-size: 1.03rem; }
+    .prose-ai ul, .prose-ai ol { margin: 0.5rem 0 0.72rem 1.35rem; padding: 0; }
+    .prose-ai ul { list-style: disc; }
+    .prose-ai ol { list-style: decimal; }
+    .prose-ai li { margin: 0.28rem 0; }
+    .prose-ai blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 0.4rem 0.95rem;
+      margin: 0.75rem 0;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border-radius: 0 10px 10px 0;
+    }
+    .prose-ai code:not(pre code) {
+      background: var(--bg-card-hover);
+      border: 1px solid var(--border-subtle);
+      padding: 0.1rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.85em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .prose-ai table {
+      width: 100%; border-collapse: collapse; margin: 0.85rem 0;
+      font-size: 0.87rem; overflow: hidden; border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+    .prose-ai th, .prose-ai td {
+      padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border-subtle); text-align: left;
+    }
+    .prose-ai th { background: var(--bg-card-hover); font-weight: 600; }
+    .prose-ai a { color: var(--accent-2); text-decoration: underline; }
+
+    .code-wrap {
+      background: var(--code-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      margin: 0.85rem 0;
+      overflow: hidden;
+      box-shadow: 0 8px 24px -14px rgba(0,0,0,0.6);
+    }
+    .code-head {
+      background: var(--code-header);
+      color: #cbd5e1;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.75rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .code-wrap pre {
+      margin: 0; padding: 0.95rem 1.05rem; overflow-x: auto;
+      color: #e2e8f0; font-size: 0.84rem; line-height: 1.58;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.07); filter: brightness(1.18); }
+    }
+    @keyframes dotBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.28s ease-out both; }
+    .hero-emblem { animation: floatSlow 5.2s ease-in-out infinite; }
+    .voice-orb {
+      animation: pulseOrb 2.6s ease-in-out infinite;
+      background: radial-gradient(circle at 28% 28%, #a7f3d0, var(--accent) 42%, var(--accent-2) 76%, #1e1b4b);
+      box-shadow: 0 0 70px var(--accent-glow), 0 0 120px rgba(56, 189, 248, 0.26);
+    }
+    .voice-orb.listening {
+      animation: pulseOrb 0.95s ease-in-out infinite;
+      box-shadow: 0 0 85px rgba(56, 189, 248, 0.6), 0 0 140px var(--accent-glow);
+    }
+    .typing-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block;
+      animation: dotBounce 1.15s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+    .cursor-blink::after {
+      content: '▍'; color: var(--accent); margin-left: 2px;
+      animation: blink 0.78s steps(2, start) infinite;
+    }
+    @keyframes blink { to { opacity: 0; } }
+
+    .sidebar-item-actions { opacity: 0; transition: opacity 0.15s ease; }
+    .sidebar-item:hover .sidebar-item-actions,
+    .sidebar-item.active .sidebar-item-actions,
+    .sidebar-item:focus-within .sidebar-item-actions { opacity: 1; }
+    @media (max-width: 768px) { .sidebar-item-actions { opacity: 1; } }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="overflow-hidden">
+  <div id="app" class="flex h-screen w-screen overflow-hidden ambient-bg text-main">
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-30 hidden md:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="fixed md:relative inset-y-0 left-0 z-40 w-[280px] shrink-0 flex flex-col surface-sidebar border-r border-subtle transition-transform duration-200 ease-out -translate-x-full md:translate-x-0">
+      <!-- Brand + New Chat -->
+      <div class="p-3 pb-2 flex items-center gap-2">
+        <button id="btnBrandHome" class="flex items-center gap-2.5 px-2 py-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition min-w-0 flex-1">
+          <span class="w-8 h-8 rounded-xl accent-gradient flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>
+            </svg>
+          </span>
+          <div class="min-w-0 text-left">
+            <div class="text-sm font-bold tracking-tight text-main leading-none">Devly Ocmani</div>
+            <div class="text-[10px] text-muted-c mt-0.5 leading-none">Không gian AI thế hệ mới</div>
+          </div>
+        </button>
+        <button id="btnCloseSidebar" class="p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-sub" title="Thu gọn thanh bên">
+          <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Primary Action -->
+      <div class="px-3 pb-2.5">
+        <button id="btnNewChat" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl accent-gradient text-white text-xs font-semibold shadow-md hover:opacity-95 active:scale-[0.99] transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Cuộc trò chuyện mới</span>
+        </button>
+      </div>
+
+      <!-- Workspace Navigation -->
+      <nav class="px-2.5 pb-2 space-y-0.5 text-[13px]">
+        <button data-nav="chat" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl transition font-medium">
+          <i data-lucide="message-square" class="w-4 h-4"></i><span>Trò chuyện</span>
+        </button>
+        <button data-nav="bots" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl transition font-medium">
+          <i data-lucide="bot" class="w-4 h-4"></i><span>Chuyên gia AI</span>
+          <span class="ml-auto text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-sub">6</span>
+        </button>
+        <button data-nav="library" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl transition font-medium">
+          <i data-lucide="folder-open" class="w-4 h-4"></i><span>Thư viện tệp & ảnh</span>
+        </button>
+        <button data-nav="memory" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl transition font-medium">
+          <i data-lucide="bookmark-check" class="w-4 h-4"></i><span>Bộ nhớ cá nhân</span>
+          <span id="memoryCountBadge" class="ml-auto text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-sub">0</span>
+        </button>
+      </nav>
+
+      <!-- Search History -->
+      <div class="px-3 pt-2 pb-1.5 border-t border-subtle">
+        <div class="relative flex items-center">
+          <i data-lucide="search" class="w-3.5 h-3.5 absolute left-2.5 text-muted-c pointer-events-none"></i>
+          <input id="historySearch" type="text" placeholder="Tìm lịch sử..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-subtle surface-card focus:outline-none focus:border-[var(--accent)] text-main placeholder:opacity-60" />
+        </div>
+      </div>
+
+      <!-- History List -->
+      <div id="historyList" class="flex-1 overflow-y-auto px-2 py-1 space-y-3.5"></div>
+
+      <!-- Google Account Footer -->
+      <div class="p-2.5 border-t border-subtle">
+        <div id="accountArea"></div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col min-w-0 h-full relative">
+      <!-- Top Bar -->
+      <header class="h-14 shrink-0 px-3 sm:px-4 flex items-center justify-between gap-2 border-b border-subtle surface-elevated z-20">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="btnOpenSidebar" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-sub hidden" title="Mở thanh bên">
+            <i data-lucide="panel-left" class="w-4 h-4"></i>
+          </button>
+          <button id="btnMobileSidebar" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-sub md:hidden" title="Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Model Selector -->
+          <div class="relative">
+            <button id="btnModelMenu" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition text-sm font-semibold text-main">
+              <span class="hidden sm:inline accent-gradient-text font-bold">Devly Ocmani</span>
+              <span id="currentModelLabel" class="text-xs font-medium px-2 py-0.5 rounded-lg border border-subtle surface-card text-main truncate max-w-[140px]">Ocmani 4.0 Pro</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-sub shrink-0"></i>
+            </button>
+            <div id="modelMenu" class="hidden absolute left-0 mt-2 w-80 rounded-2xl surface-elevated border border-subtle shadow-2xl p-1.5 z-50"></div>
+          </div>
+
+          <!-- Active Specialist Badge -->
+          <div id="activeBotBadge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] border border-subtle surface-card text-sub">
+            <span class="w-1.5 h-1.5 rounded-full accent-bg"></span>
+            <span id="activeBotName"></span>
+            <button id="btnClearBot" class="hover:text-red-400 ml-0.5" title="Bỏ chọn chuyên gia"><i data-lucide="x" class="w-3 h-3"></i></button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <!-- Theme Picker -->
+          <div class="relative">
+            <button id="btnThemeMenu" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-sub hover:text-main transition" title="Chọn giao diện màu">
+              <i data-lucide="palette" class="w-4 h-4"></i>
+            </button>
+            <div id="themeMenu" class="hidden absolute right-0 mt-2 w-48 rounded-2xl surface-elevated border border-subtle shadow-2xl p-1.5 z-50 text-xs">
+              <button data-set-theme="obsidian" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-main">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-br from-slate-900 to-teal-500 border border-white/20"></span>
+                <span>Tối Obsidian</span>
+              </button>
+              <button data-set-theme="paper" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-main">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-br from-amber-100 to-orange-600 border border-black/15"></span>
+                <span>Sáng Ấm</span>
+              </button>
+              <button data-set-theme="aurora" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-main">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-br from-violet-950 to-fuchsia-500 border border-white/20"></span>
+                <span>Tím Đêm Aurora</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btnHeaderGoogle" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-subtle surface-card hover:opacity-90 text-xs font-medium text-main transition"></button>
+
+          <button id="btnExportChat" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-sub hover:text-main transition" title="Xuất cuộc trò chuyện (.md)">
+            <i data-lucide="download" class="w-4 h-4"></i>
+          </button>
+          <button id="btnOpenSettings" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-sub hover:text-main transition" title="Cài đặt">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+          </button>
+          <button id="btnToggleCanvas" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-subtle surface-card text-xs font-medium text-main transition" title="Mở bảng Artifact / Canvas">
+            <i data-lucide="panel-right" class="w-4 h-4 accent-text"></i>
+            <span class="hidden sm:inline">Artifact</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- View: Chat -->
+      <div id="viewChat" class="flex-1 flex flex-col min-h-0">
+        <div id="chatScroll" class="flex-1 overflow-y-auto scroll-smooth">
+          <div id="chatContainer" class="max-w-3xl mx-auto px-4 py-6 pb-8"></div>
+        </div>
+
+        <!-- Bottom Composer -->
+        <div class="shrink-0 px-3 sm:px-4 pb-3 pt-1">
+          <div class="max-w-3xl mx-auto relative">
+            <!-- Slash command popover -->
+            <div id="slashMenu" class="hidden mb-2 rounded-2xl surface-elevated border border-subtle shadow-2xl p-1.5 max-w-sm"></div>
+
+            <!-- Attachments -->
+            <div id="attachmentBar" class="hidden mb-2 flex flex-wrap gap-2"></div>
+
+            <!-- Mode Chips -->
+            <div class="mb-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              <button data-tool="search" class="tool-chip flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border border-subtle surface-card text-sub hover:text-main transition shrink-0">
+                <i data-lucide="globe" class="w-3.5 h-3.5"></i><span>Tìm kiếm</span>
+              </button>
+              <button data-tool="think" class="tool-chip flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border border-subtle surface-card text-sub hover:text-main transition shrink-0">
+                <i data-lucide="brain" class="w-3.5 h-3.5"></i><span>Tư duy sâu</span>
+              </button>
+              <button data-tool="research" class="tool-chip flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border border-subtle surface-card text-sub hover:text-main transition shrink-0">
+                <i data-lucide="telescope" class="w-3.5 h-3.5"></i><span>Nghiên cứu</span>
+              </button>
+              <button data-tool="image" class="tool-chip flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border border-subtle surface-card text-sub hover:text-main transition shrink-0">
+                <i data-lucide="image" class="w-3.5 h-3.5"></i><span>Tạo ảnh</span>
+              </button>
+              <button data-tool="canvas" class="tool-chip flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border border-subtle surface-card text-sub hover:text-main transition shrink-0">
+                <i data-lucide="layout-template" class="w-3.5 h-3.5"></i><span>Artifact</span>
+              </button>
+            </div>
+
+            <!-- Glass Composer Box -->
+            <div class="surface-input rounded-3xl composer-shell px-3 py-2 flex flex-col gap-1.5">
+              <textarea id="promptInput" rows="1" placeholder="Nhắn cho Devly Ocmani hoặc gõ / để chọn lệnh nhanh..." class="w-full resize-none bg-transparent text-main placeholder:opacity-55 text-[0.95rem] leading-relaxed focus:outline-none max-h-44 px-1.5 py-1"></textarea>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1">
+                  <input id="fileInput" type="file" multiple accept="image/*,.txt,.md,.js,.py,.html,.css,.json,.csv,.pdf" class="hidden" />
+                  <button id="btnAttach" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-sub hover:text-main transition" title="Đính kèm ảnh hoặc tệp">
+                    <i data-lucide="paperclip" class="w-4 h-4"></i>
+                  </button>
+                  <button id="btnSlashToggle" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-sub hover:text-main transition" title="Lệnh nhanh (/)">
+                    <i data-lucide="slash" class="w-4 h-4"></i>
+                  </button>
+                  <button id="btnMic" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-sub hover:text-main transition" title="Nhập bằng giọng nói">
+                    <i data-lucide="mic" class="w-4 h-4"></i>
+                  </button>
+                  <button id="btnLiveVoice" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-sub hover:text-main transition text-xs font-medium" title="Trò chuyện giọng nói trực tiếp">
+                    <i data-lucide="audio-waveform" class="w-4 h-4 accent-text"></i>
+                    <span class="hidden sm:inline">Live</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <span id="charCount" class="hidden sm:inline text-[11px] text-muted-c tabular-nums"></span>
+                  <span id="apiBadge" class="hidden md:inline-flex items-center gap-1 text-[11px] text-muted-c px-2 py-0.5 rounded-full border border-subtle surface-card">
+                    <span class="w-1.5 h-1.5 rounded-full accent-bg"></span>
+                    <span id="apiBadgeText">Sẵn sàng</span>
+                  </span>
+                  <button id="btnStop" class="hidden w-9 h-9 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center transition shadow-md" title="Dừng tạo">
+                    <i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i>
+                  </button>
+                  <button id="btnSend" class="w-9 h-9 rounded-full accent-gradient hover:opacity-90 text-white flex items-center justify-center transition shadow-md" title="Gửi (Enter)">
+                    <i data-lucide="arrow-up" class="w-4 h-4 stroke-[2.5]"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-muted-c text-center mt-2">
+              Devly Ocmani luôn tự động lưu lịch sử ngay trên thiết bị của bạn. Hãy kiểm chứng thông tin quan trọng khi cần.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- View: Specialist Bots Hub -->
+      <div id="viewBots" class="hidden flex-1 overflow-y-auto px-4 sm:px-8 py-8">
+        <div class="max-w-4xl mx-auto">
+          <div class="mb-7">
+            <h1 class="text-2xl font-bold tracking-tight">Chuyên gia AI của <span class="accent-gradient-text">Devly Ocmani</span></h1>
+            <p class="text-sm text-sub mt-1">Chọn một trợ lý chuyên sâu để tối ưu giọng điệu, cấu trúc trả lời và công cụ mặc định.</p>
+          </div>
+          <div id="botsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- View: Media & Files Library -->
+      <div id="viewLibrary" class="hidden flex-1 overflow-y-auto px-4 sm:px-8 py-8">
+        <div class="max-w-4xl mx-auto">
+          <div class="mb-7">
+            <h1 class="text-2xl font-bold tracking-tight">Thư viện tệp & ảnh</h1>
+            <p class="text-sm text-sub mt-1">Tổng hợp mọi hình ảnh đã tạo và tệp đính kèm trong các cuộc trò chuyện của tài khoản hiện tại.</p>
+          </div>
+          <div id="libraryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- View: Memory Manager -->
+      <div id="viewMemory" class="hidden flex-1 overflow-y-auto px-4 sm:px-8 py-8">
+        <div class="max-w-3xl mx-auto">
+          <div class="mb-6">
+            <h1 class="text-2xl font-bold tracking-tight">Bộ nhớ cá nhân</h1>
+            <p class="text-sm text-sub mt-1">Lưu những điều quan trọng về phong cách, mục tiêu hoặc thói quen để Devly Ocmani hiểu bạn hơn ở mọi cuộc trò chuyện.</p>
+          </div>
+          <form id="memoryForm" class="flex gap-2 mb-5">
+            <input id="memoryInput" type="text" placeholder="Ví dụ: Luôn ưu tiên ví dụ bằng JavaScript ES6 và trả lời súc tích..." class="flex-1 px-4 py-2.5 rounded-xl border border-subtle surface-input text-sm text-main focus:outline-none focus:border-[var(--accent)]" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl accent-gradient text-white text-xs font-semibold hover:opacity-90 transition shrink-0">Thêm ghi nhớ</button>
+          </form>
+          <div id="memoryList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Artifact / Canvas Panel -->
+    <aside id="canvasPanel" class="hidden fixed lg:relative inset-y-0 right-0 z-40 w-full sm:w-[460px] lg:w-[48%] max-w-[720px] surface-sidebar border-l border-subtle flex flex-col shadow-2xl lg:shadow-none">
+      <div class="h-14 shrink-0 px-4 border-b border-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <i data-lucide="layout-template" class="w-4 h-4 accent-text shrink-0"></i>
+          <input id="canvasTitle" type="text" value="artifact_moi.html" class="bg-transparent text-sm font-semibold text-main focus:outline-none truncate min-w-0 flex-1" />
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="btnCanvasTabCode" class="px-2.5 py-1 rounded-lg text-xs font-medium transition">Mã nguồn</button>
+          <button id="btnCanvasTabPreview" class="px-2.5 py-1 rounded-lg text-xs font-medium transition">Xem trước</button>
+          <button id="btnCanvasOpenNew" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-sub" title="Mở toàn màn hình ở tab mới">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </button>
+          <button id="btnCanvasCopy" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-sub" title="Sao chép">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+          </button>
+          <button id="btnCanvasDownload" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-sub" title="Tải về">
+            <i data-lucide="download" class="w-4 h-4"></i>
+          </button>
+          <button id="btnCloseCanvas" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-sub" title="Đóng">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Version Bar -->
+      <div id="artifactVersionBar" class="px-3 py-2 border-b border-subtle flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px]"></div>
+
+      <div class="flex-1 flex flex-col min-h-0 p-3">
+        <textarea id="canvasEditor" class="flex-1 w-full resize-none rounded-2xl border border-subtle bg-black/20 dark:bg-[#090b0f] text-main font-mono text-xs leading-relaxed p-4 focus:outline-none focus:border-[var(--accent)]" placeholder="Nội dung mã nguồn hoặc tài liệu Artifact sẽ hiện ở đây. Bạn có thể tự sửa trực tiếp..."></textarea>
+        <iframe id="canvasPreviewFrame" class="hidden flex-1 w-full rounded-2xl border border-subtle bg-white" sandbox="allow-scripts"></iframe>
+      </div>
+
+      <div class="px-4 py-2.5 border-t border-subtle flex items-center justify-between text-[11px] text-muted-c">
+        <span id="canvasMeta">0 ký tự · Tự động lưu</span>
+        <button id="btnCanvasAskAI" class="accent-text hover:underline font-semibold">Tối ưu bằng Devly Ocmani →</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Google Sign-In Modal -->
+  <div id="googleModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md surface-elevated border border-subtle rounded-3xl shadow-2xl overflow-hidden animate-fade-up">
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+            </svg>
+            <h2 class="text-lg font-bold text-main">Đăng nhập với Google</h2>
+          </div>
+          <button data-close="googleModal" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-sub">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <p class="text-xs text-sub mb-4 leading-relaxed">
+          Chọn tài khoản Google để quản lý lịch sử trò chuyện, bộ nhớ và thư viện riêng trên <b>Devly Ocmani</b>. (Bản xem trước mô phỏng OAuth cục bộ; có thể gắn Google Client ID thật trong Cài đặt khi triển khai.)
+        </p>
+
+        <div class="space-y-2 mb-4">
+          <button data-demo-google="minhkhoa@gmail.com|Minh Khoa|teal" class="w-full flex items-center gap-3 p-3 rounded-2xl border border-subtle surface-card transition text-left">
+            <div class="w-10 h-10 rounded-full bg-teal-600 text-white font-bold text-sm flex items-center justify-center shrink-0">MK</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-semibold text-main truncate">Minh Khoa</div>
+              <div class="text-xs text-muted-c truncate">minhkhoa@gmail.com</div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-muted-c"></i>
+          </button>
+          <button data-demo-google="lananh.dev@gmail.com|Lan Anh|violet" class="w-full flex items-center gap-3 p-3 rounded-2xl border border-subtle surface-card transition text-left">
+            <div class="w-10 h-10 rounded-full bg-violet-600 text-white font-bold text-sm flex items-center justify-center shrink-0">LA</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-semibold text-main truncate">Lan Anh</div>
+              <div class="text-xs text-muted-c truncate">lananh.dev@gmail.com</div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-muted-c"></i>
+          </button>
+        </div>
+
+        <div class="relative flex py-2 items-center mb-3">
+          <div class="flex-grow border-t border-subtle"></div>
+          <span class="flex-shrink mx-3 text-[11px] text-muted-c">hoặc tài khoản Google khác</span>
+          <div class="flex-grow border-t border-subtle"></div>
+        </div>
+
+        <form id="customGoogleForm" class="space-y-2.5">
+          <input id="customGoogleName" type="text" placeholder="Tên hiển thị" required class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-transparent text-sm text-main focus:outline-none focus:border-[var(--accent)]" />
+          <input id="customGoogleEmail" type="email" placeholder="Địa chỉ Gmail (vd: ban@gmail.com)" required class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-transparent text-sm text-main focus:outline-none focus:border-[var(--accent)]" />
+          <button type="submit" class="w-full py-2.5 rounded-xl accent-gradient text-white text-sm font-semibold hover:opacity-95 transition">Tiếp tục với tài khoản này</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg surface-elevated border border-subtle rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-fade-up">
+      <div class="px-6 py-4 border-b border-subtle flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sliders-horizontal" class="w-5 h-5 accent-text"></i>
+          <h2 class="text-base font-bold text-main">Cài đặt Devly Ocmani</h2>
+        </div>
+        <button data-close="settingsModal" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-sub">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 overflow-y-auto text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-sub mb-1.5">Khóa API trực tiếp (Tùy chọn)</label>
+          <input id="settingApiKey" type="password" placeholder="Dán khóa API của bạn để kết nối trực tiếp..." class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-transparent text-main text-sm focus:outline-none focus:border-[var(--accent)]" />
+          <p class="text-[11px] text-muted-c mt-1.5">Chỉ lưu cục bộ trong trình duyệt này. Khi để trống, Devly Ocmani tự động chạy bộ xử lý thông minh tích hợp sẵn.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-sub mb-1.5">Google OAuth Client ID (Khi triển khai web riêng)</label>
+          <input id="settingGoogleClientId" type="text" placeholder="xxxxxx.apps.googleusercontent.com" class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-transparent text-main text-sm focus:outline-none focus:border-[var(--accent)]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-sub mb-1.5">Chỉ dẫn cá nhân (System Prompt)</label>
+          <textarea id="settingSystemPrompt" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-transparent text-main text-sm focus:outline-none focus:border-[var(--accent)] resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between py-2 border-t border-subtle">
+          <div>
+            <div class="font-medium text-main">Tự động lưu lịch sử</div>
+            <div class="text-xs text-muted-c">Lưu mọi cuộc trò chuyện theo từng tài khoản</div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="settingAutoSave" type="checkbox" class="sr-only peer" checked />
+            <div class="w-10 h-5 bg-slate-500/40 rounded-full peer peer-checked:bg-teal-500 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-subtle">
+          <button id="btnClearAllHistory" class="px-3.5 py-2 rounded-xl border border-red-500/40 text-red-400 hover:bg-red-500/10 text-xs font-semibold transition">Xóa toàn bộ lịch sử</button>
+          <button id="btnSaveSettings" class="px-5 py-2 rounded-xl accent-gradient text-white text-xs font-semibold hover:opacity-95 transition">Lưu cài đặt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename / Confirm Modal -->
+  <div id="dialogModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm surface-elevated border border-subtle rounded-2xl shadow-2xl p-5 animate-fade-up">
+      <h3 id="dialogTitle" class="text-base font-bold text-main mb-2">Xác nhận</h3>
+      <p id="dialogMessage" class="text-xs text-sub mb-4"></p>
+      <input id="dialogInput" type="text" class="hidden w-full px-3 py-2 rounded-xl border border-subtle bg-transparent text-sm text-main mb-4 focus:outline-none focus:border-[var(--accent)]" />
+      <div class="flex justify-end gap-2">
+        <button id="dialogCancel" class="px-4 py-2 rounded-xl border border-subtle text-xs font-medium text-sub hover:bg-black/5 dark:hover:bg-white/10">Hủy</button>
+        <button id="dialogOk" class="px-4 py-2 rounded-xl accent-gradient text-white text-xs font-semibold">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Voice Overlay -->
+  <div id="voiceOverlay" class="hidden fixed inset-0 z-50 bg-[#080a0f]/95 backdrop-blur-2xl flex flex-col items-center justify-between p-8 text-white">
+    <div class="w-full max-w-xl flex items-center justify-between">
+      <div class="flex items-center gap-2 text-sm font-semibold">
+        <span class="w-2 h-2 rounded-full accent-bg animate-pulse"></span>
+        Devly Ocmani Live
+      </div>
+      <button id="btnCloseVoice" class="p-2 rounded-full bg-white/10 hover:bg-white/20 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="flex flex-col items-center gap-8 text-center">
+      <div id="voiceOrb" class="w-48 h-48 rounded-full voice-orb"></div>
+      <div class="space-y-2 max-w-md">
+        <p id="voiceStatus" class="text-xl font-semibold tracking-tight">Nhấn micro để bắt đầu trò chuyện</p>
+        <p id="voiceTranscript" class="text-sm text-slate-300 min-h-[24px]"></p>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <button id="btnVoiceToggleMic" class="w-16 h-16 rounded-full accent-gradient text-white flex items-center justify-center shadow-xl hover:opacity-90 transition"><i data-lucide="mic" class="w-7 h-7"></i></button>
+      <button id="btnVoiceHangup" class="w-14 h-14 rounded-full bg-red-500 hover:bg-red-400 text-white flex items-center justify-center shadow-xl transition"><i data-lucide="phone-off" class="w-6 h-6"></i></button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    (() => {
+      // ---------- Core Catalog ----------
+      const MODELS = [
+        { id: 'pro', name: 'Ocmani 4.0 Pro', badge: 'Flagship', desc: 'Cân bằng hoàn hảo giữa tốc độ, lập luận và độ tinh tế', icon: 'sparkles', color: 'text-teal-400' },
+        { id: 'flash', name: 'Ocmani Swift', badge: 'Siêu tốc', desc: 'Phản hồi tức thì cho câu hỏi hằng ngày & tóm tắt nhanh', icon: 'zap', color: 'text-amber-400' },
+        { id: 'thinker', name: 'Ocmani Deep', badge: 'Tư duy', desc: 'Hiển thị chuỗi suy luận từng bước trước khi kết luận', icon: 'brain', color: 'text-violet-400' },
+        { id: 'coder', name: 'Ocmani Studio', badge: 'Code & Web', desc: 'Tối ưu lập trình, tự tạo Artifact & xem trước trực tiếp', icon: 'code-2', color: 'text-sky-400' }
+      ];
+
+      const BOTS = [
+        { id: 'coder', name: 'Devly Code', role: 'Kỹ sư phần mềm', color: 'from-sky-500 to-cyan-400', icon: 'terminal', tool: 'canvas', prompt: 'Viết cho tôi một giao diện trang web landing page hiện đại bằng HTML/CSS và mở ngay trong Artifact.', desc: 'Viết code sạch, sửa lỗi, tối ưu kiến trúc và tạo bản xem trước web tức thì.' },
+        { id: 'writer', name: 'Devly Writer', role: 'Biên tập viên sáng tạo', color: 'from-amber-500 to-orange-500', icon: 'feather', tool: null, prompt: 'Viết một bài mở đầu thật cuốn hút cho blog công nghệ về tương lai của sản phẩm số.', desc: 'Chắp bút bài viết, kịch bản, email, nội dung mạng xã hội với văn phong tự nhiên.' },
+        { id: 'tutor', name: 'Devly Tutor', role: 'Gia sư 1-1', color: 'from-emerald-500 to-teal-400', icon: 'graduation-cap', tool: 'think', prompt: 'Giải thích thật dễ hiểu khái niệm đệ quy trong lập trình kèm ví dụ đời thường.', desc: 'Giải đáp từng bước từ cơ bản đến nâng cao kèm bài tập kiểm tra.' },
+        { id: 'analyst', name: 'Devly Analyst', role: 'Nghiên cứu & Chiến lược', color: 'from-violet-500 to-purple-500', icon: 'line-chart', tool: 'research', prompt: 'Lập báo cáo phân tích cơ hội và rủi ro khi khởi nghiệp sản phẩm phần mềm năm 2026.', desc: 'Tổng hợp dữ liệu, lập bảng so sánh, đề xuất chiến lược rõ ràng.' },
+        { id: 'designer', name: 'Devly Visual', role: 'Đạo diễn hình ảnh', color: 'from-pink-500 to-rose-500', icon: 'palette', tool: 'image', prompt: 'Tạo ảnh khung cảnh thành phố tương lai ven sông vào lúc hoàng hôn neon rực rỡ.', desc: 'Phác thảo ý tưởng thị giác, tạo ảnh minh họa và tư vấn bảng màu UI/UX.' },
+        { id: 'polyglot', name: 'Devly Polyglot', role: 'Dịch thuật & Ngôn ngữ', color: 'from-indigo-500 to-blue-500', icon: 'languages', tool: null, prompt: 'Dịch đoạn email công việc sau sang tiếng Anh tự nhiên và lịch sự giúp tôi.', desc: 'Dịch mượt đa ngôn ngữ, chỉnh ngữ pháp và giải thích sắc thái giao tiếp.' }
+      ];
+
+      const SUGGESTIONS = [
+        { icon: 'layout-template', title: 'Xây giao diện web', sub: 'Tạo HTML/CSS & xem trước sống', prompt: 'Hãy thiết kế một trang portfolio tối giản cực đẹp bằng HTML/CSS và mở ở Artifact.', tool: 'canvas' },
+        { icon: 'image', title: 'Vẽ ý tưởng thị giác', sub: 'Tạo ảnh minh họa theo mô tả', prompt: 'Tạo ảnh thành phố ven sông phong cách tương lai lúc hoàng hôn ánh tím neon', tool: 'image' },
+        { icon: 'brain', title: 'Phân tích chuyên sâu', sub: 'Hiển thị chuỗi tư duy từng bước', prompt: 'Lập lộ trình 90 ngày nâng trình lập trình web từ cơ bản đến tự xây sản phẩm.', tool: 'think' },
+        { icon: 'telescope', title: 'Báo cáo nghiên cứu', sub: 'Bảng biểu & tổng hợp đa chiều', prompt: 'Nghiên cứu xu hướng thiết kế sản phẩm số và trải nghiệm người dùng năm 2026.', tool: 'research' }
+      ];
+
+      const SLASH_COMMANDS = [
+        { cmd: '/anh', label: 'Tạo ảnh minh họa', tool: 'image', template: 'Tạo ảnh ' },
+        { cmd: '/code', label: 'Tạo ứng dụng web trong Artifact', tool: 'canvas', template: 'Tạo trang web HTML/CSS về ' },
+        { cmd: '/suyluan', label: 'Bật chế độ Tư duy sâu', tool: 'think', template: 'Phân tích chi tiết vấn đề: ' },
+        { cmd: '/nghiencuu', label: 'Tạo báo cáo nghiên cứu', tool: 'research', template: 'Nghiên cứu sâu về ' },
+        { cmd: '/tomtat', label: 'Tóm tắt ngắn gọn', tool: null, template: 'Hãy tóm tắt ngắn gọn các ý chính sau:\n' },
+        { cmd: '/dich', label: 'Dịch tự nhiên sang tiếng Anh', tool: null, template: 'Dịch tự nhiên sang tiếng Anh:\n' }
+      ];
+
+      const STORAGE = {
+        user: 'devly_ocmani_v2_user',
+        settings: 'devly_ocmani_v2_settings',
+        theme: 'devly_ocmani_v2_theme',
+        chatsPrefix: 'devly_ocmani_v2_chats_',
+        memPrefix: 'devly_ocmani_v2_mem_'
+      };
+
+      const safeGet = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
+      const safeSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+      const state = {
+        user: safeGet(STORAGE.user, null),
+        theme: safeGet(STORAGE.theme, 'obsidian'),
+        settings: safeGet(STORAGE.settings, {
+          apiKey: '',
+          googleClientId: '',
+          systemPrompt: 'Bạn là Devly Ocmani, trợ lý AI thông minh, tinh tế và đa năng. Luôn trả lời bằng tiếng Việt tự nhiên, rõ ràng và mang bản sắc riêng.',
+          autoSave: true
+        }),
+        model: 'pro',
+        activeBot: null,
+        activeNav: 'chat',
+        tools: { search: false, think: false, research: false, image: false, canvas: false },
+        chats: [],
+        memories: [],
+        activeChatId: null,
+        attachments: [],
+        artifacts: [],
+        activeArtifactIdx: -1,
+        streaming: false,
+        stopFlag: false,
+        canvasOpen: false,
+        canvasTab: 'code',
+        speakingId: null
+      };
+
+      const userKey = () => state.user ? state.user.email : 'guest';
+      const chatsKey = () => STORAGE.chatsPrefix + userKey();
+      const memKey = () => STORAGE.memPrefix + userKey();
+
+      function loadUserData() {
+        const c = safeGet(chatsKey(), []);
+        state.chats = Array.isArray(c) ? c : [];
+        state.activeChatId = state.chats[0]?.id || null;
+        const m = safeGet(memKey(), []);
+        state.memories = Array.isArray(m) ? m : [];
+      }
+      function saveChats() { if (state.settings.autoSave) safeSet(chatsKey(), state.chats); }
+      function saveMemories() { safeSet(memKey(), state.memories); }
+
+      const uid = (p = 'id') => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      const getActiveChat = () => state.chats.find(c => c.id === state.activeChatId) || null;
+      const createNewChat = (switchTo = true) => {
+        const c = { id: uid('chat'), title: 'Cuộc trò chuyện mới', createdAt: Date.now(), updatedAt: Date.now(), pinned: false, model: state.model, messages: [] };
+        state.chats.unshift(c);
+        if (switchTo) state.activeChatId = c.id;
+        saveChats();
+        return c;
+      };
+
+      const $ = id => document.getElementById(id);
+      const sidebar = $('sidebar');
+      const sidebarBackdrop = $('sidebarBackdrop');
+      const chatScroll = $('chatScroll');
+      const chatContainer = $('chatContainer');
+      const historyList = $('historyList');
+      const promptInput = $('promptInput');
+      const slashMenu = $('slashMenu');
+      const canvasPanel = $('canvasPanel');
+      const canvasEditor = $('canvasEditor');
+      const canvasTitle = $('canvasTitle');
+      const canvasPreviewFrame = $('canvasPreviewFrame');
+
+      // ---------- Theme ----------
+      function applyTheme(t) {
+        state.theme = t;
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.classList.toggle('dark', t !== 'paper');
+        safeSet(STORAGE.theme, t);
+      }
+
+      // ---------- Helpers ----------
+      const escapeHtml = (s = '') => String(s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+      function toast(msg, type = 'info') {
+        const el = document.createElement('div');
+        const cls = type === 'error' ? 'bg-red-600 text-white' : type === 'success' ? 'bg-teal-600 text-white' : 'bg-slate-900 text-white border border-white/15';
+        el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-medium shadow-xl ${cls} transition-all duration-200 opacity-0 translate-y-2`;
+        el.textContent = msg;
+        $('toastContainer').appendChild(el);
+        requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+        setTimeout(() => { el.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => el.remove(), 220); }, 2500);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast('Đã sao chép', 'success')).catch(() => fallbackCopy(text));
+        } else fallbackCopy(text);
+      }
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast('Đã sao chép', 'success'); } catch { toast('Không thể sao chép', 'error'); }
+        ta.remove();
+      }
+
+      function openDialog({ title, message, inputValue = null, okText = 'Đồng ý', danger = false }) {
+        return new Promise(resolve => {
+          const modal = $('dialogModal');
+          $('dialogTitle').textContent = title;
+          $('dialogMessage').textContent = message;
+          const input = $('dialogInput');
+          if (inputValue !== null) { input.classList.remove('hidden'); input.value = inputValue; } else input.classList.add('hidden');
+          const ok = $('dialogOk');
+          ok.textContent = okText;
+          ok.className = danger
+            ? 'px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-semibold'
+            : 'px-4 py-2 rounded-xl accent-gradient text-white text-xs font-semibold';
+          modal.classList.remove('hidden');
+          if (inputValue !== null) setTimeout(() => { input.focus(); input.select(); }, 40);
+          const done = v => { modal.classList.add('hidden'); ok.onclick = null; $('dialogCancel').onclick = null; resolve(v); };
+          ok.onclick = () => done(inputValue !== null ? input.value.trim() : true);
+          $('dialogCancel').onclick = () => done(null);
+        });
+      }
+
+      function formatTimeGroup(ts) {
+        const now = new Date();
+        const d = new Date(ts);
+        const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const diff = startToday - new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+        if (diff <= 0) return 'Hôm nay';
+        if (diff <= 86400000) return 'Hôm qua';
+        if (diff <= 7 * 86400000) return '7 ngày trước';
+        return 'Cũ hơn';
+      }
+
+      // ---------- Markdown ----------
+      function inlineMd(s) {
+        return s
+          .replace(/`([^`]+)`/g, '<code>$1</code>')
+          .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+          .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      }
+
+      function renderMarkdown(raw = '') {
+        let text = String(raw);
+        const blocks = [];
+        text = text.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+          const i = blocks.length;
+          blocks.push({ lang: lang || 'code', code: code.replace(/\n$/, '') });
+          return `@@CB_${i}@@`;
+        });
+        text = escapeHtml(text);
+
+        text = text.replace(/(^|\n)(\|.+\|\n\|[-:| ]+\|\n(?:\|.+\|\n?)+)/g, (_, pre, tbl) => {
+          const rows = tbl.trim().split('\n').filter(r => r.trim());
+          if (rows.length < 2) return pre + tbl;
+          const headers = rows[0].split('|').slice(1, -1).map(h => `<th>${h.trim()}</th>`).join('');
+          const body = rows.slice(2).map(r => `<tr>${r.split('|').slice(1, -1).map(c => `<td>${inlineMd(c.trim())}</td>`).join('')}</tr>`).join('');
+          return `${pre}<div class="overflow-x-auto"><table><thead><tr>${headers}</tr></thead><tbody>${body}</tbody></table></div>\n`;
+        });
+
+        text = text.replace(/^### (.*)$/gm, '<h3>$1</h3>');
+        text = text.replace(/^## (.*)$/gm, '<h2>$1</h2>');
+        text = text.replace(/^# (.*)$/gm, '<h1>$1</h1>');
+        text = text.replace(/^&gt; (.*)$/gm, '<blockquote>$1</blockquote>');
+        text = text.replace(/(?:^- .*(?:\n|$))+/gm, b => `<ul>${b.trim().split('\n').map(l => `<li>${inlineMd(l.replace(/^- /, ''))}</li>`).join('')}</ul>`);
+        text = text.replace(/(?:^\d+\. .*(?:\n|$))+/gm, b => `<ol>${b.trim().split('\n').map(l => `<li>${inlineMd(l.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`);
+
+        let html = text.split(/\n{2,}/).map(p => {
+          p = p.trim();
+          if (!p) return '';
+          if (/^(<h[1-3]|<ul|<ol|<blockquote|<div|@@CB_)/.test(p)) return p;
+          return `<p>${inlineMd(p).replace(/\n/g, '<br/>')}</p>`;
+        }).join('\n');
+
+        return html.replace(/@@CB_(\d+)@@/g, (_, idx) => {
+          const b = blocks[Number(idx)];
+          const enc = encodeURIComponent(b.code);
+          return `<div class="code-wrap">
+            <div class="code-head">
+              <span class="font-mono uppercase tracking-wider text-[10px] font-semibold">${escapeHtml(b.lang)}</span>
+              <div class="flex items-center gap-3">
+                <button data-open-artifact="${enc}" data-artifact-lang="${escapeHtml(b.lang)}" class="hover:text-teal-400 flex items-center gap-1 transition"><i data-lucide="layout-template" class="w-3.5 h-3.5"></i><span>Artifact</span></button>
+                <button data-copy-code="${enc}" class="hover:text-white flex items-center gap-1 transition"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Sao chép</span></button>
+              </div>
+            </div>
+            <pre><code>${escapeHtml(b.code)}</code></pre>
+          </div>`;
+        });
+      }
+
+      // ---------- Visual Art Generator ----------
+      function buildArtDataUrl(promptText) {
+        const h = Array.from(promptText).reduce((a, c) => a + c.charCodeAt(0) * 37, 13);
+        const palettes = [
+          ['#0b1120', '#14b8a6', '#38bdf8', '#a855f7'],
+          ['#1a102b', '#f43f5e', '#f59e0b', '#6366f1'],
+          ['#06281e', '#10b981', '#fde047', '#0ea5e9'],
+          ['#111827', '#8b5cf6', '#ec4899', '#22d3ee']
+        ];
+        const p = palettes[h % palettes.length];
+        const sunX = 220 + (h % 360);
+        const sunY = 145 + (h % 80);
+        const label = (promptText.length > 48 ? promptText.slice(0, 48) + '…' : promptText).replace(/[<>&]/g, '');
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${p[0]}"/>
+              <stop offset="52%" stop-color="${p[3]}" stop-opacity="0.78"/>
+              <stop offset="100%" stop-color="${p[1]}" stop-opacity="0.92"/>
+            </linearGradient>
+            <radialGradient id="orb" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+              <stop offset="40%" stop-color="${p[2]}" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="${p[2]}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="880" height="500" fill="url(#bg)"/>
+          <circle cx="${sunX}" cy="${sunY}" r="165" fill="url(#orb)"/>
+          <circle cx="${sunX}" cy="${sunY}" r="52" fill="#fff" fill-opacity="0.9"/>
+          <path d="M0,335 Q180,225 360,310 T710,260 T880,320 L880,500 L0,500 Z" fill="${p[0]}" fill-opacity="0.62"/>
+          <rect x="75" y="280" width="44" height="160" fill="${p[0]}" fill-opacity="0.9"/>
+          <rect x="130" y="235" width="58" height="205" fill="${p[0]}" fill-opacity="0.95"/>
+          <rect x="200" y="275" width="34" height="165" fill="${p[0]}" fill-opacity="0.86"/>
+          <rect x="615" y="255" width="52" height="185" fill="${p[0]}" fill-opacity="0.92"/>
+          <rect x="680" y="218" width="66" height="222" fill="${p[0]}" fill-opacity="0.96"/>
+          <rect x="760" y="282" width="44" height="158" fill="${p[0]}" fill-opacity="0.88"/>
+          <path d="M0,382 Q240,356 440,390 T880,378 L880,500 L0,500 Z" fill="${p[0]}"/>
+          <line x1="0" y1="408" x2="880" y2="408" stroke="${p[2]}" stroke-opacity="0.45" stroke-width="2"/>
+          <line x1="0" y1="432" x2="880" y2="432" stroke="${p[1]}" stroke-opacity="0.35" stroke-width="1.5"/>
+          <rect x="24" y="438" width="832" height="40" rx="12" fill="rgba(0,0,0,0.48)"/>
+          <text x="44" y="463" font-family="Inter,sans-serif" font-size="14" fill="#f1f5f9" font-weight="600">Devly Ocmani Studio · ${label}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      // ---------- Response Engine (Pure Devly Ocmani Identity) ----------
+      let lastReplyStyle = -1;
+      function pickVaried(arr) {
+        if (arr.length <= 1) return arr[0];
+        let idx = Math.floor(Math.random() * arr.length);
+        if (idx === lastReplyStyle) idx = (idx + 1) % arr.length;
+        lastReplyStyle = idx;
+        return arr[idx];
+      }
+
+      function tryEvalMath(raw) {
+        const cleaned = raw
+          .toLowerCase()
+          .replace(/mấy|bằng bao nhiêu|là bao nhiêu|tính hộ|tính giúp|tính|cho hỏi|=|\?/g, '')
+          .replace(/x|×/g, '*')
+          .replace(/÷|:/g, '/')
+          .replace(/,/g, '.')
+          .trim();
+        if (!cleaned || !/\d/.test(cleaned)) return null;
+        if (/^[\d\s+\-*/().%^]+$/.test(cleaned) && /[+\-*/%^]/.test(cleaned)) {
+          try {
+            const expr = cleaned.replace(/\^/g, '**');
+            const val = Function('"use strict";return (' + expr + ')')();
+            if (typeof val === 'number' && Number.isFinite(val)) {
+              return { expr: cleaned, value: Number.isInteger(val) ? val.toLocaleString('vi-VN') : val.toFixed(4).replace(/\.?0+$/, '') };
+            }
+          } catch {}
+        }
+        return null;
+      }
+
+      function smartSummarize(text) {
+        const body = text.replace(/^.*?(tóm tắt|rut gon|rút gọn)[^:\n]*[:\n]?/i, '').trim();
+        if (body.length < 40) return null;
+        const sentences = body.split(/(?<=[.!?])\s+|\n+/).map(x => x.trim()).filter(x => x.length > 10);
+        if (sentences.length <= 2) return `Đoạn này khá ngắn gọn (${body.split(/\s+/).length} từ). Ý cốt lõi là: **${body}**`;
+        const top = sentences.slice(0, Math.min(4, Math.ceil(sentences.length / 2)));
+        return `### Tóm tắt nhanh\n\n${top.map(x => `- ${x}`).join('\n')}\n\n*Tổng độ dài gốc: ${body.split(/\s+/).length} từ (${sentences.length} câu).*`;
+      }
+
+      function buildFollowUpTransform(kind, prevAssistant) {
+        if (!prevAssistant) return null;
+        const clean = prevAssistant.replace(/```[\s\S]*?```/g, '').trim();
+        const bullets = clean.split(/\n+/).map(l => l.replace(/^[-*\d.#>]+\s*/, '').trim()).filter(l => l.length > 12);
+        if (kind.includes('ngắn gọn')) {
+          return `**Bản rút gọn:**\n\n${bullets.slice(0, 3).map(b => `- ${b}`).join('\n') || clean.slice(0, 220)}`;
+        }
+        if (kind.includes('chuyển thành bảng')) {
+          const rows = bullets.slice(0, 5).map((b, i) => `| ${i + 1} | ${b.slice(0, 80)} |`).join('\n');
+          return `| # | Ý chính |\n| --- | --- |\n${rows || '| 1 | Nội dung chính từ câu trả lời trước |'}`;
+        }
+        if (kind.includes('dễ hiểu')) {
+          return `Giải thích theo cách đời thường nhất:\n\n1. **Nói nôm na:** ${bullets[0] || clean.slice(0, 140)}\n2. **Điểm cần nhớ:** Làm từng bước nhỏ, kiểm tra kết quả ngay sau mỗi bước.\n3. **Ví dụ áp dụng:** Thử ngay với tình huống thực tế của bạn — nếu vướng chỗ nào cứ dán vào đây mình gỡ tiếp!`;
+        }
+        if (kind.includes('tiếp tục')) {
+          return `Mình bổ sung thêm góc nhìn thực chiến để bạn dễ áp dụng:\n\n- **Tránh lỗi thường gặp:** Đừng ôm đồm quá nhiều mục tiêu cùng lúc.\n- **Cách kiểm chứng nhanh:** Chọn 1 tiêu chí đo lường rõ ràng trước khi mở rộng.\n- **Bước tiếp theo:** Nếu bạn gửi thêm ngữ cảnh cụ thể hơn (ngân sách, thời gian, mục tiêu), mình sẽ lên phương án sát thực tế hơn.`;
+        }
+        return null;
+      }
+
+      function buildLocalResponse(prompt, tools, modelId, atts) {
+        const raw = (prompt || '').trim();
+        const p = raw.toLowerCase();
+        const chat = getActiveChat();
+        const prevMsgs = chat ? chat.messages.slice(0, -1) : [];
+        const prevAi = [...prevMsgs].reverse().find(m => m.role === 'assistant' && m.content)?.content || '';
+        const memNote = state.memories.length > 0 ? ` (đã áp dụng ${state.memories.length} ghi nhớ cá nhân)` : '';
+        let thinking = null, sources = null, imageUrl = null, artifact = null, text = '';
+
+        if (tools.think || modelId === 'thinker') {
+          thinking = `1. Phân tích ý định câu hỏi: "${raw.slice(0, 80)}"${memNote}.\n2. Xác định dữ liệu & định dạng trả lời phù hợp nhất.\n3. Viết phản hồi tự nhiên, đúng trọng tâm và không lặp lại máy móc.`;
+        }
+        if (tools.search || tools.research) {
+          sources = [
+            { title: 'Devly Research Docs', url: 'https://developer.mozilla.org' },
+            { title: 'Web Standards Reference', url: 'https://web.dev' }
+          ];
+        }
+
+        // 1. Follow-up quick transforms
+        if (/^(ngắn gọn hơn|giải thích dễ hiểu hơn|chuyển thành bảng|tiếp tục viết)\s*cho câu trả lời vừa rồi/i.test(p)) {
+          const transformed = buildFollowUpTransform(p, prevAi);
+          if (transformed) return { text: transformed, thinking, sources, imageUrl, artifact };
+        }
+
+        // 2. Image generation
+        if (tools.image || /tạo ảnh|vẽ ảnh|tạo hình|vẽ cho/.test(p)) {
+          imageUrl = buildArtDataUrl(raw);
+          text = pickVaried([
+            `Xong rồi! Mình vừa tạo ảnh theo ý tưởng **"${raw}"**. Bạn có thể tải về ngay ở góc ảnh hoặc mô tả thêm ánh sáng, góc máy để mình vẽ lại.`,
+            `Đây là bản phác thảo hình ảnh cho **"${raw}"**. Nếu muốn đổi sang tông màu sáng hơn hoặc thêm chi tiết, cứ nhắn mình nhé.`
+          ]);
+          return { text, thinking, sources, imageUrl, artifact };
+        }
+
+        // 3. Attachments
+        if (atts && atts.length > 0) {
+          text += `Mình đã nhận được **${atts.length} tệp** (${atts.map(a => `\`${a.name}\``).join(', ')}).\n\n`;
+        }
+
+        // 4. Math calculator
+        const math = tryEvalMath(raw);
+        if (math) {
+          text += `Kết quả của \`${math.expr}\` là **${math.value}**.`;
+          return { text, thinking, sources, imageUrl, artifact };
+        }
+
+        // 5. Live date & time
+        if (/mấy giờ|giờ hiện tại|bây giờ là/.test(p)) {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          text += `Bây giờ là **${hh}:${mm}** (theo đồng hồ thiết bị của bạn).`;
+          return { text, thinking, sources, imageUrl, artifact };
+        }
+        if (/hôm nay ngày|ngày mấy|thứ mấy|ngày bao nhiêu/.test(p)) {
+          const now = new Date();
+          const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+          text += `Hôm nay là **${days[now.getDay()]}, ngày ${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}**.`;
+          return { text, thinking, sources, imageUrl, artifact };
+        }
+
+        // 6. Auto summarize pasted text
+        if (/tóm tắt|rút gọn/.test(p)) {
+          const sum = smartSummarize(raw);
+          if (sum) return { text: sum, thinking, sources, imageUrl, artifact };
+        }
+
+        // 7. Research mode
+        if (tools.research) {
+          text += `## Tổng hợp nghiên cứu: ${raw}\n\n`;
+          text += `### Trọng tâm chính\n- **Giá trị cốt lõi:** Giải quyết đúng nhu cầu thực tế nhanh và dễ tiếp cận nhất.\n- **Điểm cần lưu ý:** Cân bằng giữa tốc độ triển khai, chất lượng trải nghiệm và khả năng mở rộng.\n\n`;
+          text += `### Ma trận đánh giá\n\n| Khía cạnh | Đánh giá | Gợi ý hành động |\n| --- | --- | --- |\n| Nhu cầu người dùng | Cao | Khảo sát & làm bản thử sớm |\n| Độ phức tạp | Trung bình | Chia nhỏ thành từng chặng ngắn |\n| Tiềm năng phát triển | Tốt | Đo lường kết quả mỗi tuần |\n\n`;
+          text += `Bạn muốn mình đào sâu vào khía cạnh nào trước — **kỹ thuật**, **chi phí**, hay **kế hoạch thực hiện**?`;
+          return { text, thinking, sources, imageUrl, artifact };
+        }
+
+        // 8. Code / HTML Artifact generation
+        if (tools.canvas || modelId === 'coder' || /\b(html|css|portfolio|landing page|trang web|giao diện web|làm web|tạo web|game)\b/.test(p)) {
+          const isGame = /game|trò chơi/.test(p);
+          const title = isGame ? 'mini_game.html' : 'landing_ocmani.html';
+          const code = isGame
+            ? `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phản xạ nhanh</title><style>body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b1120;color:#f1f5f9;font-family:Inter,sans-serif}.score{font-size:48px;font-weight:800;background:linear-gradient(90deg,#14b8a6,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}button{padding:14px 32px;border:none;border-radius:16px;background:linear-gradient(135deg,#14b8a6,#0ea5e9);color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(20,184,166,.35)}button:active{transform:scale(.96)}</style></head><body><h2>Thử thách tốc độ</h2><div class="score" id="s">0</div><button onclick="document.getElementById('s').textContent=++n">Chạm ngay!</button><script>let n=0;<\/script></body></html>`
+            : `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trang mẫu Devly Ocmani</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 20% 20%,#112a2e,#0b0e14 60%);color:#f1f5f9;font-family:Inter,system-ui,sans-serif;padding:24px}.card{max-width:560px;width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:40px;backdrop-filter:blur(16px);box-shadow:0 30px 60px rgba(0,0,0,.45)}.tag{display:inline-block;padding:6px 12px;border-radius:99px;background:rgba(20,184,166,.16);color:#2dd4bf;font-size:12px;font-weight:600;margin-bottom:16px}h1{margin:0 0 12px;font-size:32px;line-height:1.18}p{color:#94a3b8;line-height:1.7;margin:0 0 24px}.cta{display:inline-block;padding:12px 22px;border-radius:14px;background:linear-gradient(135deg,#14b8a6,#38bdf8);color:#fff;text-decoration:none;font-weight:600}</style></head><body><div class="card"><span class="tag">Sẵn sàng tùy biến</span><h1>Trang web được tạo cho: ${escapeHtml(raw.slice(0, 40))}</h1><p>Chỉnh sửa trực tiếp bên tab Mã nguồn rồi chuyển sang Xem trước để kiểm tra kết quả ngay.</p><a class="cta" href="#">Bắt đầu ngay →</a></div></body></html>`;
+          artifact = { title, code, lang: 'html' };
+          text += `Mình đã tạo xong **${title}** và mở sẵn trong khung **Artifact** bên phải để bạn xem trước trực tiếp.\n\n\`\`\`html\n${code}\n\`\`\`\n\nMuốn thêm nút bấm, bảng biểu hay đổi tông màu nào thì nhắn mình nhé!`;
+          return { text, thinking, sources, imageUrl, artifact };
+        }
+
+        // 9. Rich conversational intents
+        if (/^(chào|xin chào|hello|hi|hey|alo|yo)\b|chào bạn|chào buổi/.test(p)) {
+          return {
+            text: pickVaried([
+              `Chào bạn! Có chuyện gì vui hoặc cần mình giúp hôm nay?`,
+              `Xin chào${state.user ? ' ' + state.user.name : ''}! Mình đang sẵn sàng đây, bạn muốn hỏi hay làm gì trước nào?`,
+              `Chào nhé! Cứ hỏi tự nhiên — từ lập trình, viết lách, tính toán cho tới tạo ảnh hay chém gió đều được.`
+            ]),
+            thinking, sources, imageUrl, artifact
+          };
+        }
+        if (/bạn là ai|tên gì|tên là gì|ai tạo ra bạn|bạn làm được gì/.test(p)) {
+          return {
+            text: `Mình là **Devly Ocmani** — trợ lý AI cá nhân của bạn.\n\nMình có thể:\n- Trò chuyện, giải đáp, tính toán và tra cứu giờ/ngày tức thì\n- Viết code và mở xem trước trực tiếp trong **Artifact**\n- Phân tích, lập kế hoạch, viết email/kịch bản/caption\n- Tạo ảnh minh họa và lưu **Bộ nhớ cá nhân** riêng theo tài khoản Google`,
+            thinking, sources, imageUrl, artifact
+          };
+        }
+        if (/cảm ơn|thanks|thank you|tuyệt quá|hay quá|giỏi quá/.test(p)) {
+          return {
+            text: pickVaried([
+              `Không có gì đâu! Cần gì cứ gọi mình tiếp nhé.`,
+              `Vui vì giúp được bạn. Bạn muốn làm bước tiếp theo luôn không?`,
+              `Rất sẵn lòng! Có ý tưởng mới cứ nhắn vào đây nhé.`
+            ]),
+            thinking, sources, imageUrl, artifact
+          };
+        }
+        if (/tạm biệt|bye|ngủ ngon|đi ngủ/.test(p)) {
+          return {
+            text: pickVaried([
+              `Tạm biệt nhé! Khi nào cần mình luôn ở đây.`,
+              `Chúc bạn nghỉ ngơi thật thoải mái. Hẹn gặp lại!`
+            ]),
+            thinking, sources, imageUrl, artifact
+          };
+        }
+        if (/buồn|mệt|chán|stress|áp lực|khóc/.test(p)) {
+          return {
+            text: pickVaried([
+              `Nghe có vẻ bạn đang hơi quá tải rồi. Thở sâu một chút nhé — nếu muốn kể chuyện cho nhẹ đầu hoặc cần mình gỡ bớt việc nào đó, cứ nói với mình.`,
+              `Có những ngày thật sự nặng nề thật. Bạn đang mệt vì công việc, học tập hay chuyện riêng? Mình lắng nghe đây.`
+            ]),
+            thinking, sources, imageUrl, artifact
+          };
+        }
+        if (/kể chuyện cười|chuyện hài|đùa đi|nói gì vui/.test(p)) {
+          return {
+            text: pickVaried([
+              `Lập trình viên đi chợ, vợ dặn: "Mua 1 ổ bánh mì, nếu thấy trứng thì mua 10." Anh ta về nhà mang theo... **10 ổ bánh mì**.`,
+              `Hỏi: Tại sao máy tính luôn lạnh?\nĐáp: Vì nó lúc nào cũng mở quá nhiều *Windows*!`
+            ]),
+            thinking, sources, imageUrl, artifact
+          };
+        }
+        if (/email|thư|xin nghỉ|đơn/.test(p)) {
+          return {
+            text: `Dưới đây là mẫu email gọn gàng, lịch sự bạn có thể dùng ngay:\n\n**Tiêu đề:** Đề xuất liên quan đến "${raw.slice(0, 45)}"\n\nKính gửi Anh/Chị,\n\nEm viết email này để trao đổi ngắn về vấn đề trên. Em mong nhận được phản hồi và sắp xếp thời gian phù hợp để thống nhất hướng xử lý.\n\nTrân trọng,\n${state.user ? state.user.name : '[Tên của bạn]'}`,
+            thinking, sources, imageUrl, artifact
+          };
+        }
+        if (/ăn gì|món ngon|nấu|công thức/.test(p)) {
+          return {
+            text: pickVaried([
+              `Gợi ý nhanh cho bạn hôm nay:\n- **Cơm tấm sườn nướng** — chắc bụng, đậm vị\n- **Bún thịt nướng chả giò** — mát, dễ ăn\n- **Mì xào bò rau cải** — tự nấu tại nhà chưa tới 15 phút\n\nBạn thích món nước, món khô hay tự nấu?`,
+              `Nếu đang phân vân, thử **cơm gà xối mỡ**, **hủ tiếu** hoặc **trứng chiên cà chua ăn kèm cơm nóng** nhé — vừa nhanh vừa ngon!`
+            ]),
+            thinking, sources, imageUrl, artifact
+          };
+        }
+        if (/du lịch|đi chơi|lịch trình/.test(p)) {
+          return {
+            text: `Gợi ý khung lịch trình linh hoạt cho chuyến đi:\n\n1. **Buổi sáng:** Khởi hành sớm, ăn sáng đặc sản địa phương và ghé điểm tham quan chính.\n2. **Buổi trưa:** Nghỉ ngơi, dùng bữa tại quán được đánh giá tốt gần trung tâm.\n3. **Buổi chiều:** Check-in quán cà phê view đẹp, dạo phố hoặc chụp ảnh hoàng hôn.\n4. **Buổi tối:** Thưởng thức ẩm thực đêm & mua ít quà mang về.\n\nBạn định đi mấy ngày và ngân sách khoảng bao nhiêu để mình lên lịch chi tiết hơn?`,
+            thinking, sources, imageUrl, artifact
+          };
+        }
+        if (/tiktok|youtube|kịch bản|caption|content/.test(p)) {
+          return {
+            text: `### Khung kịch bản video 30–45 giây\n\n- **0–3s (Hook gây chú ý):** Đặt câu hỏi đánh thẳng vào vấn đề người xem hay gặp.\n- **4–20s (Nội dung chính):** Đưa 2–3 mẹo ngắn, đổi góc cảnh hoặc thêm chữ nổi bật.\n- **21–35s (Bằng chứng / Kết quả):** Cho thấy trước và sau khi áp dụng.\n- **Cuối video (CTA):** "Lưu lại để dùng khi cần và bình luận ý kiến của bạn nhé!"\n\nBạn muốn mình viết lời thoại cụ thể cho chủ đề nào?`,
+            thinking, sources, imageUrl, artifact
+          };
+        }
+        if (/code|lập trình|python|javascript|react|sql|bug|lỗi|api/.test(p)) {
+          return {
+            text: `Về vấn đề kỹ thuật **"${raw}"**, bạn có thể đi theo 3 bước kiểm tra nhanh:\n\n1. **Tái hiện & cô lập:** Xác định rõ input, output mong muốn và dòng code/log báo lỗi.\n2. **Chia nhỏ:** Tách logic thành hàm nhỏ để dễ test độc lập.\n3. **Tối ưu sau cùng:** Đảm bảo chạy đúng trước khi cải thiện hiệu năng.\n\nBạn dán đoạn code cụ thể vào đây đi, mình sẽ xem và sửa giúp bạn từng dòng!`,
+            thinking, sources, imageUrl, artifact
+          };
+        }
+
+        // 10. Varied honest conversational fallback when no live API key is configured
+        const isConnected = !!(state.settings.apiKey && state.settings.apiKey.trim());
+        if (!isConnected) {
+          return {
+            text: pickVaried([
+              `Mình nghe rõ bạn hỏi **"${raw}"**, nhưng hiện tại ứng dụng chưa được gắn **Khóa API** nên mình chỉ trả lời được bằng bộ xử lý nhanh tích hợp sẵn (toán, ngày giờ, tóm tắt, tạo web Artifact, tạo ảnh, mẫu email, kịch bản, code cơ bản...).\n\nĐể **Devly Ocmani** hiểu sâu và trả lời tự do mọi câu hỏi như một AI đầy đủ, bạn bấm biểu tượng **Cài đặt** góc trên phải → dán **Khóa API** vào nhé!`,
+              `Câu **"${raw}"** cần mô hình ngôn ngữ trực tiếp để trả lời thật chính xác. Hiện mình đang chạy chế độ ngoại tuyến trên trình duyệt.\n\nBạn có thể:\n- Mở **Cài đặt** → nhập **Khóa API** để kích hoạt trả lời thông minh không giới hạn.\n- Hoặc thử ngay các lệnh mình xử lý được tức thì: tính toán (vd: \`125 * 48\`), hỏi giờ/ngày, gõ \`/code\` tạo web, \`/anh\` tạo ảnh, hoặc nhờ tóm tắt một đoạn văn.`
+            ]),
+            thinking, sources, imageUrl, artifact
+          };
+        }
+
+        return {
+          text: `Không gọi được phản hồi trực tiếp cho **"${raw}"**. Bạn kiểm tra lại Khóa API trong **Cài đặt** rồi thử gửi lại nhé.`,
+          thinking, sources, imageUrl, artifact
+        };
+      }
+
+      async function fetchWebContextIfPresent(prompt) {
+        const match = (prompt || '').match(/https?:\/\/[^\s)]+/i);
+        if (!match) return { context: '', source: null };
+        try {
+          const r = await fetch('/api/fetch-url', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: match[0] })
+          });
+          if (!r.ok) return { context: '', source: null };
+          const d = await r.json();
+          return {
+            context: `Tiêu đề: ${d.title}\nURL: ${d.url}\nNội dung:\n${d.content}`,
+            source: { title: d.title || d.url, url: d.url }
+          };
+        } catch {
+          return { context: '', source: null };
+        }
+      }
+
+      async function callDirectApi(prompt) {
+        const isImgReq = state.tools.image || /tạo ảnh|vẽ ảnh|tạo hình|vẽ cho/i.test(prompt);
+        if (isImgReq) {
+          const r = await fetch('/api/image', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt })
+          });
+          if (r.ok) {
+            const d = await r.json();
+            return {
+              text: `Đã tạo hình ảnh theo mô tả **"${prompt}"**. Nhấn nút **Tải ảnh** ở góc phải hình để lưu về máy.`,
+              thinking: null,
+              sources: null,
+              imageUrl: d.imageUrl,
+              artifact: null
+            };
+          }
+        }
+
+        const web = await fetchWebContextIfPresent(prompt);
+        const chat = getActiveChat();
+        const messages = (chat ? chat.messages.slice(-14) : [])
+          .filter(m => m.content && m.content.trim())
+          .map(m => ({ role: m.role, content: m.content }));
+        if (!messages.length || messages[messages.length - 1].role !== 'user') {
+          messages.push({ role: 'user', content: prompt });
+        }
+
+        const resp = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            messages,
+            systemPrompt: state.settings.systemPrompt || '',
+            memories: state.memories.map(m => m.text),
+            bot: state.activeBot ? { name: state.activeBot.name, role: state.activeBot.role, desc: state.activeBot.desc } : null,
+            model: state.model,
+            tools: state.tools,
+            webContext: web.context,
+            userApiKey: (state.settings.apiKey || '').trim()
+          })
+        });
+        if (!resp.ok) {
+          const errData = await resp.json().catch(() => ({}));
+          throw new Error(errData.error || ('HTTP ' + resp.status));
+        }
+        const data = await resp.json();
+        const mergedSources = [...(data.sources || [])];
+        if (web.source && !mergedSources.some(x => x.url === web.source.url)) mergedSources.unshift(web.source);
+        return {
+          text: data.text,
+          thinking: data.thinking || null,
+          sources: mergedSources.length ? mergedSources : null,
+          imageUrl: null,
+          artifact: data.artifact || null
+        };
+      }
+
+      // ---------- UI Renders ----------
+      function switchNav(nav) {
+        state.activeNav = nav;
+        $('viewChat').classList.toggle('hidden', nav !== 'chat');
+        $('viewBots').classList.toggle('hidden', nav !== 'bots');
+        $('viewLibrary').classList.toggle('hidden', nav !== 'library');
+        $('viewMemory').classList.toggle('hidden', nav !== 'memory');
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          const active = b.dataset.nav === nav;
+          b.className = active
+            ? 'nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl transition font-semibold text-main bg-black/[0.06] dark:bg-white/[0.09] border border-subtle'
+            : 'nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl transition font-medium text-sub hover:bg-black/5 dark:hover:bg-white/5 hover:text-main border border-transparent';
+        });
+        if (nav === 'bots') renderBots();
+        if (nav === 'library') renderLibrary();
+        if (nav === 'memory') renderMemory();
+        closeMobileSidebar();
+      }
+
+      function renderModelMenu() {
+        const cur = MODELS.find(m => m.id === state.model) || MODELS[0];
+        $('currentModelLabel').textContent = cur.name;
+        $('modelMenu').innerHTML = MODELS.map(m => `
+          <button data-select-model="${m.id}" class="w-full flex items-start gap-3 px-3 py-2.5 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 transition ${m.id === state.model ? 'bg-black/[0.05] dark:bg-white/[0.08]' : ''}">
+            <i data-lucide="${m.icon}" class="w-4 h-4 mt-0.5 ${m.color} shrink-0"></i>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-main">${m.name}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-sub">${m.badge}</span>
+              </div>
+              <div class="text-[11px] text-muted-c mt-0.5 leading-snug">${m.desc}</div>
+            </div>
+            ${m.id === state.model ? '<i data-lucide="check" class="w-4 h-4 accent-text mt-1 shrink-0"></i>' : ''}
+          </button>
+        `).join('');
+        $('modelMenu').querySelectorAll('[data-select-model]').forEach(btn => {
+          btn.onclick = () => {
+            state.model = btn.dataset.selectModel;
+            $('modelMenu').classList.add('hidden');
+            renderModelMenu();
+            toast(`Đã chọn ${MODELS.find(x => x.id === state.model).name}`);
+          };
+        });
+        lucide.createIcons();
+      }
+
+      function renderAccountArea() {
+        const area = $('accountArea');
+        const hBtn = $('btnHeaderGoogle');
+        const gIcon = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>`;
+        if (state.user) {
+          const initials = state.user.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+          const bg = state.user.color === 'violet' ? 'bg-violet-600' : state.user.color === 'sky' ? 'bg-sky-600' : 'bg-teal-600';
+          area.innerHTML = `
+            <div class="flex items-center gap-2.5 p-2 rounded-xl border border-subtle surface-card">
+              <div class="w-9 h-9 rounded-full ${bg} text-white font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(initials)}</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-semibold text-main truncate flex items-center gap-1.5">${escapeHtml(state.user.name)} <span class="text-[9px] px-1.5 py-0.5 rounded accent-gradient text-white font-bold">PRO</span></div>
+                <div class="text-[11px] text-muted-c truncate">${escapeHtml(state.user.email)}</div>
+              </div>
+              <button id="btnSignOut" class="p-1.5 rounded-lg hover:bg-red-500/15 text-sub hover:text-red-400 transition" title="Đăng xuất"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+            </div>`;
+          $('btnSignOut').onclick = () => {
+            state.user = null; safeSet(STORAGE.user, null); loadUserData(); renderAll(); toast('Đã đăng xuất Google');
+          };
+          hBtn.innerHTML = `<span class="w-5 h-5 rounded-full ${bg} text-white text-[10px] font-bold flex items-center justify-center">${escapeHtml(initials)}</span><span class="truncate max-w-[100px]">${escapeHtml(state.user.name)}</span>`;
+        } else {
+          area.innerHTML = `<button id="btnSidebarGoogle" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-subtle surface-card transition text-xs font-semibold text-main">${gIcon}<span>Đăng nhập bằng Google</span></button>`;
+          $('btnSidebarGoogle').onclick = () => $('googleModal').classList.remove('hidden');
+          hBtn.innerHTML = `${gIcon}<span>Đăng nhập Google</span>`;
+        }
+        lucide.createIcons();
+      }
+
+      function renderHistory() {
+        const q = ($('historySearch').value || '').trim().toLowerCase();
+        const filtered = state.chats.filter(c => !q || c.title.toLowerCase().includes(q) || c.messages.some(m => (m.content || '').toLowerCase().includes(q)));
+        if (filtered.length === 0) {
+          historyList.innerHTML = `<div class="px-3 py-6 text-center text-xs text-muted-c">${q ? 'Không tìm thấy kết quả.' : 'Chưa có cuộc trò chuyện nào.'}</div>`;
+          return;
+        }
+        const groups = { 'Đã ghim': [], 'Hôm nay': [], 'Hôm qua': [], '7 ngày trước': [], 'Cũ hơn': [] };
+        filtered.forEach(c => c.pinned ? groups['Đã ghim'].push(c) : groups[formatTimeGroup(c.updatedAt || c.createdAt)].push(c));
+        historyList.innerHTML = Object.entries(groups).filter(([, a]) => a.length).map(([label, arr]) => `
+          <div>
+            <div class="px-2.5 mb-1 text-[10px] font-semibold text-muted-c uppercase tracking-wider">${label}</div>
+            <div class="space-y-0.5">
+              ${arr.map(c => `
+                <div class="sidebar-item group flex items-center gap-1 px-2.5 py-2 rounded-xl cursor-pointer transition text-[13px] ${c.id === state.activeChatId ? 'active bg-black/[0.07] dark:bg-white/[0.1] text-main font-medium' : 'text-sub hover:bg-black/[0.04] dark:hover:bg-white/[0.05]'}">
+                  <div data-open-chat="${c.id}" class="flex-1 truncate flex items-center gap-2 min-w-0">
+                    ${c.pinned ? '<i data-lucide="pin" class="w-3 h-3 accent-text shrink-0"></i>' : ''}
+                    <span class="truncate">${escapeHtml(c.title)}</span>
+                  </div>
+                  <div class="sidebar-item-actions flex items-center gap-0.5 shrink-0">
+                    <button data-pin-chat="${c.id}" class="p-1 rounded hover:bg-black/10 dark:hover:bg-white/15" title="Ghim"><i data-lucide="pin" class="w-3 h-3"></i></button>
+                    <button data-rename-chat="${c.id}" class="p-1 rounded hover:bg-black/10 dark:hover:bg-white/15" title="Đổi tên"><i data-lucide="pencil" class="w-3 h-3"></i></button>
+                    <button data-delete-chat="${c.id}" class="p-1 rounded hover:bg-red-500/20 hover:text-red-400" title="Xóa"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>`).join('');
+
+        historyList.querySelectorAll('[data-open-chat]').forEach(el => {
+          el.onclick = () => { state.activeChatId = el.dataset.openChat; switchNav('chat'); renderHistory(); renderChat(); };
+        });
+        historyList.querySelectorAll('[data-pin-chat]').forEach(el => {
+          el.onclick = e => { e.stopPropagation(); const c = state.chats.find(x => x.id === el.dataset.pinChat); if (c) { c.pinned = !c.pinned; saveChats(); renderHistory(); } };
+        });
+        historyList.querySelectorAll('[data-rename-chat]').forEach(el => {
+          el.onclick = async e => {
+            e.stopPropagation(); const c = state.chats.find(x => x.id === el.dataset.renameChat); if (!c) return;
+            const res = await openDialog({ title: 'Đổi tên', message: 'Nhập tiêu đề mới cho cuộc trò chuyện:', inputValue: c.title, okText: 'Lưu' });
+            if (res) { c.title = res; saveChats(); renderHistory(); }
+          };
+        });
+        historyList.querySelectorAll('[data-delete-chat]').forEach(el => {
+          el.onclick = async e => {
+            e.stopPropagation();
+            const ok = await openDialog({ title: 'Xóa cuộc trò chuyện?', message: 'Lịch sử này sẽ bị xóa vĩnh viễn.', okText: 'Xóa', danger: true });
+            if (!ok) return;
+            state.chats = state.chats.filter(x => x.id !== el.dataset.deleteChat);
+            if (state.activeChatId === el.dataset.deleteChat) state.activeChatId = state.chats[0]?.id || null;
+            saveChats(); renderHistory(); renderChat(); toast('Đã xóa');
+          };
+        });
+        lucide.createIcons();
+      }
+
+      function renderChat() {
+        const botBadge = $('activeBotBadge');
+        if (state.activeBot) {
+          botBadge.classList.remove('hidden'); botBadge.classList.add('flex');
+          $('activeBotName').textContent = state.activeBot.name;
+        } else {
+          botBadge.classList.add('hidden'); botBadge.classList.remove('flex');
+        }
+
+        const chat = getActiveChat();
+        if (!chat || chat.messages.length === 0) {
+          const hello = state.user ? `Chào ${state.user.name},` : 'Xin chào,';
+          const botIntro = state.activeBot ? `Bạn đang trò chuyện với <b>${escapeHtml(state.activeBot.name)}</b> — ${escapeHtml(state.activeBot.desc)}` : 'Trợ lý AI tinh gọn, đa năng cho công việc, sáng tạo và lập trình hằng ngày.';
+          chatContainer.innerHTML = `
+            <div class="min-h-[58vh] flex flex-col items-center justify-center text-center py-8 animate-fade-up">
+              <div class="hero-emblem w-16 h-16 rounded-2xl accent-gradient flex items-center justify-center shadow-2xl mb-6" style="box-shadow: 0 18px 46px -10px var(--accent-glow);">
+                <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>
+                </svg>
+              </div>
+              <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+                ${escapeHtml(hello)} mình là <span class="accent-gradient-text">Devly Ocmani</span>
+              </h1>
+              <p class="text-sm sm:text-[15px] text-sub max-w-lg mb-8 leading-relaxed">${botIntro}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl text-left">
+                ${SUGGESTIONS.map((s, i) => `
+                  <button data-suggestion="${i}" class="p-4 rounded-2xl border border-subtle surface-card transition group flex items-start gap-3.5">
+                    <span class="p-2.5 rounded-xl bg-black/5 dark:bg-white/5 accent-text group-hover:scale-105 transition shrink-0">
+                      <i data-lucide="${s.icon}" class="w-4 h-4"></i>
+                    </span>
+                    <div class="min-w-0">
+                      <div class="text-sm font-semibold text-main">${escapeHtml(s.title)}</div>
+                      <div class="text-xs text-muted-c mt-0.5">${escapeHtml(s.sub)}</div>
+                    </div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>`;
+          chatContainer.querySelectorAll('[data-suggestion]').forEach(btn => {
+            btn.onclick = () => {
+              const s = SUGGESTIONS[Number(btn.dataset.suggestion)];
+              Object.keys(state.tools).forEach(k => state.tools[k] = false);
+              if (s.tool) state.tools[s.tool] = true;
+              renderToolChips();
+              promptInput.value = s.prompt;
+              autoResizeInput();
+              handleSend();
+            };
+          });
+          lucide.createIcons();
+          return;
+        }
+
+        chatContainer.innerHTML = `<div class="space-y-7">${chat.messages.map((m, idx) => renderMessage(m, idx, idx === chat.messages.length - 1)).join('')}</div>`;
+        bindMessageActions();
+        lucide.createIcons();
+      }
+
+      function renderMessage(m, idx, isLast) {
+        if (m.role === 'user') {
+          const atts = (m.attachments || []).map(a => a.isImage
+            ? `<img src="${a.dataUrl}" alt="${escapeHtml(a.name)}" class="max-h-44 rounded-2xl border border-subtle object-cover shadow-md" />`
+            : `<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-subtle surface-card text-xs"><i data-lucide="file-text" class="w-3.5 h-3.5 accent-text"></i>${escapeHtml(a.name)}</div>`).join('');
+          return `
+            <div class="flex flex-col items-end gap-1.5 group animate-fade-up">
+              ${atts ? `<div class="flex flex-wrap justify-end gap-2 max-w-[85%]">${atts}</div>` : ''}
+              <div class="max-w-[85%] rounded-3xl rounded-tr-md px-4 py-2.5 text-[0.95rem] leading-relaxed whitespace-pre-wrap border border-subtle" style="background: var(--user-bubble);">${escapeHtml(m.content)}</div>
+              <div class="opacity-0 group-hover:opacity-100 transition flex items-center gap-1 px-1">
+                <button data-edit-msg="${m.id}" class="p-1 rounded hover:bg-black/5 dark:hover:bg-white/10 text-muted-c hover:text-main" title="Sửa"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button data-copy-msg="${m.id}" class="p-1 rounded hover:bg-black/5 dark:hover:bg-white/10 text-muted-c hover:text-main" title="Sao chép"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>`;
+        }
+
+        const thinkingHtml = m.thinking ? `
+          <details class="mb-3 rounded-2xl border border-subtle surface-card px-3.5 py-2.5 text-xs">
+            <summary class="cursor-pointer font-semibold accent-text flex items-center gap-1.5 select-none">
+              <i data-lucide="brain" class="w-3.5 h-3.5"></i> Quá trình tư duy
+            </summary>
+            <div class="mt-2 whitespace-pre-wrap text-sub leading-relaxed">${escapeHtml(m.thinking)}</div>
+          </details>` : '';
+
+        const sourcesHtml = (m.sources && m.sources.length) ? `
+          <div class="mt-3 pt-2.5 border-t border-subtle flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] text-muted-c mr-1">Nguồn tham khảo:</span>
+            ${m.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] px-2.5 py-1 rounded-full border border-subtle surface-card text-sub hover:text-main transition">${escapeHtml(s.title)}</a>`).join('')}
+          </div>` : '';
+
+        const imageHtml = m.imageUrl ? `
+          <div class="my-3 relative group max-w-lg rounded-2xl overflow-hidden border border-subtle shadow-xl">
+            <img src="${m.imageUrl}" alt="Hình ảnh Devly Ocmani" class="w-full h-auto block" />
+            <a href="${m.imageUrl}" download="devly-ocmani.svg" class="absolute top-2.5 right-2.5 px-3 py-1.5 rounded-xl bg-black/65 hover:bg-black/85 text-white text-xs flex items-center gap-1.5 backdrop-blur transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Tải ảnh
+            </a>
+          </div>` : '';
+
+        const followUps = (!m.streaming && isLast) ? `
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            ${['Ngắn gọn hơn', 'Giải thích dễ hiểu hơn', 'Chuyển thành bảng', 'Tiếp tục viết'].map(lbl => `
+              <button data-followup="${lbl}" class="px-2.5 py-1 rounded-full text-[11px] border border-subtle surface-card text-sub hover:text-main transition">${lbl}</button>
+            `).join('')}
+          </div>` : '';
+
+        const bodyHtml = m.streaming && !m.content
+          ? `<div class="flex items-center gap-1.5 py-2"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`
+          : `<div class="prose-ai ${m.streaming ? 'cursor-blink' : ''}">${renderMarkdown(m.content)}</div>`;
+
+        return `
+          <div class="flex items-start gap-3.5 animate-fade-up">
+            <div class="w-8 h-8 rounded-xl accent-gradient flex items-center justify-center shrink-0 mt-0.5 shadow-md">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="text-xs font-bold text-main">Devly Ocmani</span>
+                <span class="text-[10px] text-muted-c px-1.5 py-0.5 rounded-md border border-subtle surface-card">${escapeHtml(m.modelLabel || 'Ocmani 4.0 Pro')}</span>
+              </div>
+              ${thinkingHtml}
+              ${bodyHtml}
+              ${imageHtml}
+              ${sourcesHtml}
+              ${!m.streaming ? `
+                <div class="flex items-center gap-1 mt-2 text-muted-c">
+                  <button data-copy-msg="${m.id}" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 hover:text-main transition" title="Sao chép"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+                  <button data-speak-msg="${m.id}" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 hover:text-main transition ${state.speakingId === m.id ? 'accent-text' : ''}" title="Đọc to"><i data-lucide="${state.speakingId === m.id ? 'volume-x' : 'volume-2'}" class="w-3.5 h-3.5"></i></button>
+                  <button data-like-msg="${m.id}" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 hover:text-teal-400 transition ${m.reaction === 'like' ? 'text-teal-400' : ''}" title="Hữu ích"><i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i></button>
+                  <button data-dislike-msg="${m.id}" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 hover:text-red-400 transition ${m.reaction === 'dislike' ? 'text-red-400' : ''}" title="Chưa tốt"><i data-lucide="thumbs-down" class="w-3.5 h-3.5"></i></button>
+                  <button data-regen-msg="${idx}" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 hover:text-main transition" title="Tạo lại"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i></button>
+                </div>` : ''}
+              ${followUps}
+            </div>
+          </div>`;
+      }
+
+      function bindMessageActions() {
+        const chat = getActiveChat(); if (!chat) return;
+        chatContainer.querySelectorAll('[data-copy-msg]').forEach(b => b.onclick = () => { const m = chat.messages.find(x => x.id === b.dataset.copyMsg); if (m) copyText(m.content || ''); });
+        chatContainer.querySelectorAll('[data-copy-code]').forEach(b => b.onclick = () => copyText(decodeURIComponent(b.dataset.copyCode)));
+        chatContainer.querySelectorAll('[data-open-artifact]').forEach(b => b.onclick = () => {
+          const code = decodeURIComponent(b.dataset.openArtifact);
+          const lang = b.dataset.artifactLang || 'txt';
+          pushArtifact(`snippet.${lang}`, code, lang === 'html' ? 'preview' : 'code');
+        });
+        chatContainer.querySelectorAll('[data-like-msg]').forEach(b => b.onclick = () => { const m = chat.messages.find(x => x.id === b.dataset.likeMsg); if (m) { m.reaction = m.reaction === 'like' ? null : 'like'; saveChats(); renderChat(); } });
+        chatContainer.querySelectorAll('[data-dislike-msg]').forEach(b => b.onclick = () => { const m = chat.messages.find(x => x.id === b.dataset.dislikeMsg); if (m) { m.reaction = m.reaction === 'dislike' ? null : 'dislike'; saveChats(); renderChat(); } });
+        chatContainer.querySelectorAll('[data-speak-msg]').forEach(b => b.onclick = () => toggleSpeak(b.dataset.speakMsg));
+        chatContainer.querySelectorAll('[data-edit-msg]').forEach(b => b.onclick = () => {
+          const m = chat.messages.find(x => x.id === b.dataset.editMsg);
+          if (m) { promptInput.value = m.content; autoResizeInput(); promptInput.focus(); }
+        });
+        chatContainer.querySelectorAll('[data-regen-msg]').forEach(b => b.onclick = () => {
+          if (state.streaming) return;
+          const aiIdx = Number(b.dataset.regenMsg);
+          const prevUser = chat.messages.slice(0, aiIdx).reverse().find(x => x.role === 'user');
+          if (!prevUser) return;
+          chat.messages.splice(aiIdx, 1);
+          streamReply(chat, prevUser.content, prevUser.attachments || []);
+        });
+        chatContainer.querySelectorAll('[data-followup]').forEach(b => b.onclick = () => {
+          promptInput.value = b.dataset.followup + ' cho câu trả lời vừa rồi.';
+          autoResizeInput();
+          handleSend();
+        });
+      }
+
+      function renderBots() {
+        $('botsGrid').innerHTML = BOTS.map(b => `
+          <div class="p-5 rounded-2xl border border-subtle surface-card transition flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${b.color} flex items-center justify-center text-white shadow-lg shrink-0">
+                <i data-lucide="${b.icon}" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-main">${b.name}</div>
+                <div class="text-[11px] text-muted-c">${b.role}</div>
+              </div>
+            </div>
+            <p class="text-xs text-sub leading-relaxed flex-1">${b.desc}</p>
+            <button data-use-bot="${b.id}" class="w-full py-2 rounded-xl border border-subtle hover:border-[var(--accent)] hover:text-[var(--accent)] text-xs font-semibold text-main transition">Bắt đầu trò chuyện</button>
+          </div>`).join('');
+        $('botsGrid').querySelectorAll('[data-use-bot]').forEach(btn => {
+          btn.onclick = () => {
+            const b = BOTS.find(x => x.id === btn.dataset.useBot);
+            state.activeBot = b;
+            Object.keys(state.tools).forEach(k => state.tools[k] = false);
+            if (b.tool) state.tools[b.tool] = true;
+            createNewChat(true);
+            renderAll();
+            switchNav('chat');
+            promptInput.value = b.prompt;
+            autoResizeInput();
+            promptInput.focus();
+            toast(`Đã kích hoạt ${b.name}`);
+          };
+        });
+        lucide.createIcons();
+      }
+
+      function renderLibrary() {
+        const items = [];
+        state.chats.forEach(c => c.messages.forEach(m => {
+          if (m.imageUrl) items.push({ type: 'image', url: m.imageUrl, name: c.title, chatId: c.id });
+          (m.attachments || []).forEach(a => items.push({ type: a.isImage ? 'image' : 'file', url: a.dataUrl, name: a.name, chatId: c.id }));
+        }));
+        if (items.length === 0) {
+          $('libraryGrid').innerHTML = `<div class="col-span-full py-16 text-center text-sm text-muted-c">Chưa có hình ảnh hoặc tệp nào. Hãy thử tạo ảnh hoặc đính kèm tệp trong khung chat!</div>`;
+          return;
+        }
+        $('libraryGrid').innerHTML = items.map(it => it.type === 'image'
+          ? `<div class="rounded-2xl overflow-hidden border border-subtle surface-card">
+              <img src="${it.url}" alt="${escapeHtml(it.name)}" class="w-full h-40 object-cover" />
+              <div class="p-3 flex items-center justify-between gap-2 text-xs">
+                <span class="truncate text-main font-medium">${escapeHtml(it.name)}</span>
+                <button data-jump-chat="${it.chatId}" class="accent-text shrink-0 hover:underline">Mở chat</button>
+              </div>
+            </div>`
+          : `<div class="p-4 rounded-2xl border border-subtle surface-card flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-black/5 dark:bg-white/10 flex items-center justify-center accent-text shrink-0"><i data-lucide="file-text" class="w-5 h-5"></i></div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-semibold text-main truncate">${escapeHtml(it.name)}</div>
+                <button data-jump-chat="${it.chatId}" class="text-[11px] accent-text hover:underline mt-0.5">Xem trong cuộc trò chuyện</button>
+              </div>
+            </div>`
+        ).join('');
+        $('libraryGrid').querySelectorAll('[data-jump-chat]').forEach(b => {
+          b.onclick = () => { state.activeChatId = b.dataset.jumpChat; switchNav('chat'); renderHistory(); renderChat(); };
+        });
+        lucide.createIcons();
+      }
+
+      function renderMemory() {
+        $('memoryCountBadge').textContent = state.memories.length;
+        if (state.memories.length === 0) {
+          $('memoryList').innerHTML = `<div class="py-10 text-center text-xs text-muted-c border border-dashed border-subtle rounded-2xl">Chưa có ghi nhớ nào. Thêm sở thích hoặc quy tắc để Devly Ocmani nhớ lâu dài.</div>`;
+          return;
+        }
+        $('memoryList').innerHTML = state.memories.map((m, i) => `
+          <div class="p-3.5 rounded-2xl border border-subtle surface-card flex items-center justify-between gap-3">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <i data-lucide="sparkles" class="w-4 h-4 accent-text mt-0.5 shrink-0"></i>
+              <span class="text-sm text-main leading-snug">${escapeHtml(m.text)}</span>
+            </div>
+            <button data-del-mem="${i}" class="p-1.5 rounded-lg hover:bg-red-500/15 text-muted-c hover:text-red-400 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>`).join('');
+        $('memoryList').querySelectorAll('[data-del-mem]').forEach(b => {
+          b.onclick = () => { state.memories.splice(Number(b.dataset.delMem), 1); saveMemories(); renderMemory(); };
+        });
+        lucide.createIcons();
+      }
+
+      function renderToolChips() {
+        document.querySelectorAll('.tool-chip').forEach(b => {
+          const on = !!state.tools[b.dataset.tool];
+          b.style.borderColor = on ? 'var(--accent)' : '';
+          b.style.color = on ? 'var(--accent)' : '';
+          b.style.background = on ? 'var(--accent-glow)' : '';
+        });
+      }
+
+      function renderAttachments() {
+        const bar = $('attachmentBar');
+        if (!state.attachments.length) { bar.classList.add('hidden'); bar.innerHTML = ''; return; }
+        bar.classList.remove('hidden');
+        bar.innerHTML = state.attachments.map((a, i) => `
+          <div class="relative flex items-center gap-2 p-1.5 pr-7 rounded-xl border border-subtle surface-card text-xs max-w-[200px]">
+            ${a.isImage ? `<img src="${a.dataUrl}" class="w-8 h-8 rounded-lg object-cover shrink-0"/>` : `<i data-lucide="file-text" class="w-4 h-4 accent-text ml-1 shrink-0"></i>`}
+            <span class="truncate text-main">${escapeHtml(a.name)}</span>
+            <button data-rm-att="${i}" class="absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded-full hover:bg-red-500/20 text-sub hover:text-red-400"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+          </div>`).join('');
+        bar.querySelectorAll('[data-rm-att]').forEach(b => { b.onclick = () => { state.attachments.splice(Number(b.dataset.rmAtt), 1); renderAttachments(); }; });
+        lucide.createIcons();
+      }
+
+      // ---------- Artifacts / Canvas ----------
+      function pushArtifact(title, code, tab = 'code') {
+        state.artifacts.push({ id: uid('art'), title, code, ts: Date.now() });
+        state.activeArtifactIdx = state.artifacts.length - 1;
+        state.canvasOpen = true;
+        canvasPanel.classList.remove('hidden');
+        canvasTitle.value = title;
+        canvasEditor.value = code;
+        updateCanvasMeta();
+        renderArtifactVersions();
+        setCanvasTab(tab);
+      }
+
+      function renderArtifactVersions() {
+        const bar = $('artifactVersionBar');
+        if (state.artifacts.length === 0) {
+          bar.innerHTML = '<span class="text-muted-c">Chưa có phiên bản Artifact nào</span>';
+          return;
+        }
+        bar.innerHTML = state.artifacts.map((a, i) => `
+          <button data-ver="${i}" class="px-2.5 py-1 rounded-lg border border-subtle shrink-0 transition ${i === state.activeArtifactIdx ? 'accent-gradient text-white font-semibold border-transparent' : 'surface-card text-sub hover:text-main'}">v${i + 1} · ${escapeHtml(a.title.slice(0, 14))}</button>
+        `).join('');
+        bar.querySelectorAll('[data-ver]').forEach(b => {
+          b.onclick = () => {
+            const idx = Number(b.dataset.ver);
+            state.activeArtifactIdx = idx;
+            const art = state.artifacts[idx];
+            canvasTitle.value = art.title;
+            canvasEditor.value = art.code;
+            updateCanvasMeta();
+            renderArtifactVersions();
+            if (state.canvasTab === 'preview') setCanvasTab('preview');
+          };
+        });
+      }
+
+      function setCanvasTab(tab) {
+        state.canvasTab = tab;
+        const prev = tab === 'preview';
+        canvasEditor.classList.toggle('hidden', prev);
+        canvasPreviewFrame.classList.toggle('hidden', !prev);
+        $('btnCanvasTabCode').className = !prev ? 'px-2.5 py-1 rounded-lg text-xs font-semibold accent-gradient text-white' : 'px-2.5 py-1 rounded-lg text-xs font-medium text-sub hover:bg-black/5 dark:hover:bg-white/10';
+        $('btnCanvasTabPreview').className = prev ? 'px-2.5 py-1 rounded-lg text-xs font-semibold accent-gradient text-white' : 'px-2.5 py-1 rounded-lg text-xs font-medium text-sub hover:bg-black/5 dark:hover:bg-white/10';
+        if (prev) canvasPreviewFrame.srcdoc = canvasEditor.value || '<p style="font-family:sans-serif;padding:24px;color:#64748b">Chưa có nội dung để xem trước.</p>';
+      }
+
+      const updateCanvasMeta = () => { $('canvasMeta').textContent = `${canvasEditor.value.length} ký tự · ${state.artifacts.length} phiên bản`; };
+
+      // ---------- Sending & Streaming ----------
+      async function handleSend() {
+        if (state.streaming) return;
+        const text = promptInput.value.trim();
+        if (!text && !state.attachments.length) return;
+        if (state.activeNav !== 'chat') switchNav('chat');
+
+        let chat = getActiveChat();
+        if (!chat) chat = createNewChat(true);
+
+        const atts = [...state.attachments];
+        state.attachments = []; renderAttachments();
+        promptInput.value = ''; slashMenu.classList.add('hidden'); autoResizeInput();
+
+        chat.messages.push({ id: uid('m'), role: 'user', content: text || 'Phân tích tệp đính kèm này.', attachments: atts, ts: Date.now() });
+        if (chat.title === 'Cuộc trò chuyện mới') chat.title = (text || atts[0]?.name || 'Cuộc trò chuyện mới').slice(0, 40);
+        chat.updatedAt = Date.now();
+        saveChats(); renderHistory(); renderChat(); scrollToBottom();
+
+        await streamReply(chat, text || 'Phân tích tệp đính kèm', atts);
+      }
+
+      async function streamReply(chat, promptText, atts) {
+        state.streaming = true; state.stopFlag = false;
+        $('btnSend').classList.add('hidden'); $('btnStop').classList.remove('hidden');
+
+        const modelObj = MODELS.find(m => m.id === state.model) || MODELS[0];
+        const aiMsg = { id: uid('m'), role: 'assistant', content: '', thinking: null, sources: null, imageUrl: null, modelLabel: modelObj.name, streaming: true, ts: Date.now() };
+        chat.messages.push(aiMsg);
+        renderChat(); scrollToBottom();
+
+        let res = null;
+        try {
+          res = await callDirectApi(promptText);
+        } catch (err) {
+          if (!String(err.message || '').includes('Failed to fetch')) {
+            toast('Lưu ý API: ' + err.message, 'error');
+          }
+        }
+        if (!res) res = buildLocalResponse(promptText, state.tools, state.model, atts);
+
+        aiMsg.thinking = res.thinking; aiMsg.sources = res.sources;
+        if (res.artifact) pushArtifact(res.artifact.title, res.artifact.code, 'preview');
+
+        const tokens = (res.text || '').split(/(\s+)/);
+        for (let i = 0; i < tokens.length; i++) {
+          if (state.stopFlag) break;
+          aiMsg.content += tokens[i];
+          if (i % 3 === 0 || i === tokens.length - 1) { renderChat(); scrollToBottom(); }
+          await new Promise(r => setTimeout(r, state.model === 'flash' ? 10 : 18));
+        }
+
+        if (res.imageUrl && !state.stopFlag) aiMsg.imageUrl = res.imageUrl;
+        aiMsg.streaming = false; state.streaming = false;
+        $('btnStop').classList.add('hidden'); $('btnSend').classList.remove('hidden');
+        chat.updatedAt = Date.now(); saveChats(); renderChat(); scrollToBottom();
+      }
+
+      const scrollToBottom = () => { chatScroll.scrollTop = chatScroll.scrollHeight; };
+      const autoResizeInput = () => {
+        promptInput.style.height = 'auto';
+        promptInput.style.height = Math.min(promptInput.scrollHeight, 176) + 'px';
+        $('charCount').textContent = promptInput.value.length ? `${promptInput.value.length} ký tự` : '';
+      };
+
+      // ---------- Slash Menu ----------
+      function renderSlashMenu(filter = '') {
+        const list = SLASH_COMMANDS.filter(c => c.cmd.includes(filter.toLowerCase()));
+        if (!list.length) { slashMenu.classList.add('hidden'); return; }
+        slashMenu.innerHTML = list.map(c => `
+          <button data-slash="${c.cmd}" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-left text-xs">
+            <span class="font-mono font-bold accent-text">${c.cmd}</span>
+            <span class="text-sub">${c.label}</span>
+          </button>`).join('');
+        slashMenu.classList.remove('hidden');
+        slashMenu.querySelectorAll('[data-slash]').forEach(b => {
+          b.onclick = () => {
+            const cmd = SLASH_COMMANDS.find(x => x.cmd === b.dataset.slash);
+            if (cmd.tool) { state.tools[cmd.tool] = true; renderToolChips(); }
+            promptInput.value = cmd.template;
+            slashMenu.classList.add('hidden');
+            autoResizeInput();
+            promptInput.focus();
+          };
+        });
+      }
+
+      // ---------- Speech ----------
+      function toggleSpeak(msgId) {
+        if (!('speechSynthesis' in window)) return toast('Trình duyệt không hỗ trợ đọc giọng nói.', 'error');
+        const m = getActiveChat()?.messages.find(x => x.id === msgId); if (!m) return;
+        window.speechSynthesis.cancel();
+        if (state.speakingId === msgId) { state.speakingId = null; renderChat(); return; }
+        const u = new SpeechSynthesisUtterance((m.content || '').replace(/```[\s\S]*?```/g, 'đoạn mã'));
+        u.lang = 'vi-VN';
+        u.onend = u.onerror = () => { state.speakingId = null; renderChat(); };
+        state.speakingId = msgId; renderChat(); window.speechSynthesis.speak(u);
+      }
+
+      function createRecognizer(onRes, onState) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { toast('Trình duyệt chưa hỗ trợ nhận diện giọng nói.', 'error'); return null; }
+        const r = new SR(); r.lang = 'vi-VN'; r.interimResults = true;
+        r.onresult = e => onRes(Array.from(e.results).map(x => x[0].transcript).join(''), e.results[e.results.length - 1].isFinal);
+        r.onend = r.onerror = () => onState(false);
+        return r;
+      }
+
+      const closeMobileSidebar = () => { sidebar.classList.add('-translate-x-full'); sidebarBackdrop.classList.add('hidden'); };
+
+      function renderAll() {
+        renderModelMenu();
+        renderAccountArea();
+        renderHistory();
+        renderChat();
+        renderToolChips();
+        renderAttachments();
+        renderArtifactVersions();
+        $('memoryCountBadge').textContent = state.memories.length;
+        $('apiBadgeText').textContent = state.settings.apiKey?.trim() ? 'Kết nối trực tiếp' : 'Sẵn sàng';
+      }
+
+      // ---------- Event Listeners ----------
+      $('btnBrandHome').onclick = () => switchNav('chat');
+      $('btnNewChat').onclick = () => { createNewChat(true); switchNav('chat'); renderHistory(); renderChat(); promptInput.focus(); };
+      document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => switchNav(b.dataset.nav));
+      $('btnMobileSidebar').onclick = () => { sidebar.classList.remove('-translate-x-full'); sidebarBackdrop.classList.remove('hidden'); };
+      sidebarBackdrop.onclick = closeMobileSidebar;
+      $('btnCloseSidebar').onclick = () => {
+        if (window.innerWidth < 768) return closeMobileSidebar();
+        sidebar.classList.add('hidden'); $('btnOpenSidebar').classList.remove('hidden');
+      };
+      $('btnOpenSidebar').onclick = () => { sidebar.classList.remove('hidden'); $('btnOpenSidebar').classList.add('hidden'); };
+
+      $('historySearch').oninput = renderHistory;
+      $('btnClearBot').onclick = () => { state.activeBot = null; renderChat(); };
+
+      $('btnModelMenu').onclick = e => { e.stopPropagation(); $('modelMenu').classList.toggle('hidden'); $('themeMenu').classList.add('hidden'); };
+      $('btnThemeMenu').onclick = e => { e.stopPropagation(); $('themeMenu').classList.toggle('hidden'); $('modelMenu').classList.add('hidden'); };
+      document.querySelectorAll('[data-set-theme]').forEach(b => b.onclick = () => { applyTheme(b.dataset.setTheme); $('themeMenu').classList.add('hidden'); toast('Đã đổi giao diện'); });
+      document.addEventListener('click', e => {
+        if (!$('modelMenu').contains(e.target) && !$('btnModelMenu').contains(e.target)) $('modelMenu').classList.add('hidden');
+        if (!$('themeMenu').contains(e.target) && !$('btnThemeMenu').contains(e.target)) $('themeMenu').classList.add('hidden');
+      });
+
+      $('btnHeaderGoogle').onclick = () => $('googleModal').classList.remove('hidden');
+      document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $(b.dataset.close).classList.add('hidden'));
+      document.querySelectorAll('[data-demo-google]').forEach(b => b.onclick = () => {
+        const [email, name, color] = b.dataset.demoGoogle.split('|');
+        state.user = { email, name, color }; safeSet(STORAGE.user, state.user);
+        $('googleModal').classList.add('hidden'); loadUserData(); renderAll(); toast(`Xin chào ${name}`, 'success');
+      });
+      $('customGoogleForm').onsubmit = e => {
+        e.preventDefault();
+        const name = $('customGoogleName').value.trim(), email = $('customGoogleEmail').value.trim();
+        if (!name || !email) return;
+        state.user = { email, name, color: 'sky' }; safeSet(STORAGE.user, state.user);
+        $('googleModal').classList.add('hidden'); loadUserData(); renderAll(); toast(`Xin chào ${name}`, 'success');
+      };
+
+      $('btnOpenSettings').onclick = () => {
+        $('settingApiKey').value = state.settings.apiKey || '';
+        $('settingGoogleClientId').value = state.settings.googleClientId || '';
+        $('settingSystemPrompt').value = state.settings.systemPrompt || '';
+        $('settingAutoSave').checked = state.settings.autoSave !== false;
+        $('settingsModal').classList.remove('hidden');
+      };
+      $('btnSaveSettings').onclick = () => {
+        state.settings = {
+          apiKey: $('settingApiKey').value.trim(),
+          googleClientId: $('settingGoogleClientId').value.trim(),
+          systemPrompt: $('settingSystemPrompt').value.trim(),
+          autoSave: $('settingAutoSave').checked
+        };
+        safeSet(STORAGE.settings, state.settings);
+        $('apiBadgeText').textContent = state.settings.apiKey?.trim() ? 'Kết nối trực tiếp' : 'Sẵn sàng';
+        $('settingsModal').classList.add('hidden');
+        toast('Đã lưu cài đặt', 'success');
+      };
+      $('btnClearAllHistory').onclick = async () => {
+        const ok = await openDialog({ title: 'Xóa toàn bộ lịch sử?', message: 'Toàn bộ cuộc trò chuyện của tài khoản hiện tại sẽ bị xóa.', okText: 'Xóa hết', danger: true });
+        if (!ok) return;
+        state.chats = []; state.activeChatId = null; saveChats(); renderHistory(); renderChat();
+        $('settingsModal').classList.add('hidden'); toast('Đã xóa lịch sử');
+      };
+
+      $('btnExportChat').onclick = () => {
+        const c = getActiveChat(); if (!c || !c.messages.length) return toast('Chưa có nội dung để xuất.');
+        const md = `# ${c.title}\n\n` + c.messages.map(m => `## ${m.role === 'user' ? 'Bạn' : 'Devly Ocmani'}\n\n${m.content}`).join('\n\n---\n\n');
+        const url = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+        const a = document.createElement('a'); a.href = url; a.download = `devly-ocmani-${Date.now()}.md`; a.click(); URL.revokeObjectURL(url);
+        toast('Đã xuất file Markdown', 'success');
+      };
+
+      $('memoryForm').onsubmit = e => {
+        e.preventDefault();
+        const t = $('memoryInput').value.trim(); if (!t) return;
+        state.memories.unshift({ id: uid('mem'), text: t, ts: Date.now() });
+        $('memoryInput').value = ''; saveMemories(); renderMemory(); toast('Đã lưu vào bộ nhớ', 'success');
+      };
+
+      document.querySelectorAll('.tool-chip').forEach(b => b.onclick = () => {
+        const t = b.dataset.tool; state.tools[t] = !state.tools[t];
+        if (t === 'canvas' && state.tools[t] && !state.canvasOpen) { state.canvasOpen = true; canvasPanel.classList.remove('hidden'); setCanvasTab(state.canvasTab); }
+        renderToolChips();
+      });
+
+      $('btnToggleCanvas').onclick = () => { state.canvasOpen = !state.canvasOpen; canvasPanel.classList.toggle('hidden', !state.canvasOpen); setCanvasTab(state.canvasTab); };
+      $('btnCloseCanvas').onclick = () => { state.canvasOpen = false; canvasPanel.classList.add('hidden'); };
+      $('btnCanvasTabCode').onclick = () => setCanvasTab('code');
+      $('btnCanvasTabPreview').onclick = () => setCanvasTab('preview');
+      canvasEditor.oninput = () => {
+        if (state.artifacts[state.activeArtifactIdx]) state.artifacts[state.activeArtifactIdx].code = canvasEditor.value;
+        updateCanvasMeta();
+      };
+      $('btnCanvasCopy').onclick = () => copyText(canvasEditor.value || '');
+      $('btnCanvasDownload').onclick = () => {
+        const url = URL.createObjectURL(new Blob([canvasEditor.value || ''], { type: 'text/plain;charset=utf-8' }));
+        const a = document.createElement('a'); a.href = url; a.download = canvasTitle.value || 'artifact.html'; a.click(); URL.revokeObjectURL(url);
+      };
+      $('btnCanvasOpenNew').onclick = () => {
+        const url = URL.createObjectURL(new Blob([canvasEditor.value || ''], { type: 'text/html;charset=utf-8' }));
+        window.open(url, '_blank', 'noopener,noreferrer');
+      };
+      $('btnCanvasAskAI').onclick = () => {
+        promptInput.value = `Hãy nâng cấp thẩm mỹ và tối ưu mã trong Artifact "${canvasTitle.value}".`;
+        autoResizeInput(); handleSend();
+      };
+
+      promptInput.oninput = () => {
+        autoResizeInput();
+        const v = promptInput.value;
+        if (v.startsWith('/') && !v.includes(' ')) renderSlashMenu(v);
+        else slashMenu.classList.add('hidden');
+      };
+      promptInput.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } };
+      $('btnSlashToggle').onclick = () => slashMenu.classList.contains('hidden') ? renderSlashMenu('/') : slashMenu.classList.add('hidden');
+      $('btnSend').onclick = handleSend;
+      $('btnStop').onclick = () => { state.stopFlag = true; toast('Đã dừng'); };
+
+      $('btnAttach').onclick = () => $('fileInput').click();
+      $('fileInput').onchange = e => {
+        Array.from(e.target.files || []).forEach(f => {
+          const isImage = f.type.startsWith('image/');
+          const r = new FileReader();
+          r.onload = () => { state.attachments.push({ name: f.name, isImage, dataUrl: r.result }); renderAttachments(); };
+          isImage ? r.readAsDataURL(f) : r.readAsText(f);
+        });
+        e.target.value = '';
+      };
+
+      let micRec = null, micOn = false;
+      $('btnMic').onclick = () => {
+        if (micOn && micRec) return micRec.stop();
+        micRec = createRecognizer(t => { promptInput.value = t; autoResizeInput(); }, on => { micOn = on; $('btnMic').classList.toggle('text-red-400', on); });
+        if (micRec) { micOn = true; $('btnMic').classList.add('text-red-400'); micRec.start(); }
+      };
+
+      let liveRec = null;
+      $('btnLiveVoice').onclick = () => $('voiceOverlay').classList.remove('hidden');
+      $('btnCloseVoice').onclick = $('btnVoiceHangup').onclick = () => { if (liveRec) liveRec.stop(); $('voiceOverlay').classList.add('hidden'); };
+      $('btnVoiceToggleMic').onclick = () => {
+        if (liveRec) { liveRec.stop(); liveRec = null; $('voiceOrb').classList.remove('listening'); $('voiceStatus').textContent = 'Đã tạm dừng'; return; }
+        liveRec = createRecognizer((txt, fin) => {
+          $('voiceTranscript').textContent = txt;
+          if (fin && txt.trim()) {
+            $('voiceStatus').textContent = 'Devly Ocmani đang xử lý...';
+            promptInput.value = txt.trim(); handleSend();
+          }
+        }, on => { $('voiceOrb').classList.toggle('listening', on); if (!on) { liveRec = null; $('voiceStatus').textContent = 'Nhấn micro để nói tiếp'; } });
+        if (liveRec) { $('voiceOrb').classList.add('listening'); $('voiceStatus').textContent = 'Đang lắng nghe...'; liveRec.start(); }
+      };
+
+      // ---------- Boot ----------
+      applyTheme(state.theme);
+      loadUserData();
+      switchNav('chat');
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
