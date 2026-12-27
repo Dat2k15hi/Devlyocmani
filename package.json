@@ -1,0 +1,10 @@
+{
+  "name": "devly-ocmani",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Devly Ocmani — Nền tảng trợ lý AI thế hệ mới triển khai trên Vercel",
+  "engines": {
+    "node": ">=18"
+  }
+}
